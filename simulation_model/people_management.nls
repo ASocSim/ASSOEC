@@ -17,6 +17,7 @@ __includes [ "people_decision.nls"  "epistemic_model.nls" "social_networks.nls" 
 people-own [
 ;; @group Demographics
   sex                         ;;< "female" or "male", see people/classes.nls
+  potential-student?          ;;< true for a randomly assigned school-eligible person
   displaced?                  ;;boolean for agent displaced status, not this applies only to men
   priest?                     ;; true if this person a priest at a church
 

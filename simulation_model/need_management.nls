@@ -259,10 +259,15 @@ to-report SUE-financial-survival [ad]
     if motive = leisure-motive [
       report -0.3
     ]
-  report 0
+
+
   
-  ;add decrease in finances for kids going to school
-  ; if (gp = "school") [decrease financial survival] ;add check if person works there
+  ;add decrease in finances for kids going to school NEEDS ONLY
+  ;actual financial decrease not implemented
+   if ([gathering-type] of gp = "school" and current-motivation = learning-motive) [report -0.1]
+
+
+  report 0
 end
 
 
@@ -317,9 +322,9 @@ to-report SUE-social-status [ad]
     if ([gathering-type] of gp = [gathering-type] of my-work ) and (motive = work-motive)
     [report 0.4]
   ]
-;kids at school, unimplemented
-;       if (gp = my-school ) and (motive = learning-motive)[
-;       report 0.9]
+  if potential-student? and gp = my-school and motive = learning-motive [
+    report 0.4
+  ]
   
 ;;leisure activity replenishes autonomy
   if motive = leisure-motive and gp = my-leisure-point [
@@ -378,6 +383,10 @@ to-report SUE-autonomy [ad]
   let gp location-of ad
   let motive motive-of ad
 
+  if potential-student? and gp = my-school and motive = learning-motive [
+    report 0.2
+  ]
+
 ;;leisure activity replenishes autonomy
   if motive = leisure-motive and gp = my-leisure-point [
     report 0.4
@@ -398,9 +407,6 @@ to-report SUE-autonomy [ad]
   if (motive = treatment-motive and gp = my-home) [report 0.2]
   if (motive = treatment-motive and gp = my-traditional-healer) [report 0.2]
   if (motive = treatment-motive and gp =  my-hospital) [report -0.2]
-
-  ; going to school to learn should increase autonomy
-;       if ([gathering-type] of gp = "school" and motive = learning-motive)[ report  0.2 ]     ]
 
   report 0
 
@@ -496,7 +502,7 @@ to-report SUE-physical-safety [ad]
    ifelse ( attending_sdb? = true ) [report -0.2][report -0.6]
   ]
   ;placeholder for schools (girls are in danger when going to school)
-     ; if is-girl? and motive = learning-motive [report -0.4]
+      if is-female? and motive = learning-motive [report -0.2]
 
   report 0
 

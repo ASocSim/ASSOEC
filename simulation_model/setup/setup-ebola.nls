@@ -47,6 +47,7 @@ to setup-ebola
   
   setup-gathering-points-as-turtle-sets
   create-all-households
+  setup-potential-students
   layout-gathering-points
   setup-relation-to-gathering-points
   setup-worker-relation-to-gathering-point
@@ -445,6 +446,18 @@ to setup-person [current-home l-sex displacement-status]
     set what-my-network-did-weekend []
     
     set  events-to-process (list)
+  ]
+end
+
+;; Randomly select one tenth of the population as potential students.
+;;
+;; @context observer
+;; @side-effects sets `potential-student?` on every person
+to setup-potential-students
+  ask people [set potential-student? false]
+  let number-of-potential-students floor (count people / 10)
+  ask n-of number-of-potential-students people [
+    set potential-student? true
   ]
 end
 
@@ -876,6 +889,5 @@ to setup-activity-animate-positions
     ]
   ]
 end
-
 
 

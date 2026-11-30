@@ -104,6 +104,16 @@ if ( not is-observing-critical-symptoms?)
       set activities (lput (activity-descriptor my-work work-motive) activities)
   ]  
 
+  ;potential students can attend a staffed school on weekday mornings and afternoons
+  if potential-student?
+    and (slice-of-the-day = "morning" or slice-of-the-day = "afternoon")
+    and is-working-day-for-me?
+    and my-school != nobody
+    and any? [hired-workers] of my-school
+  [
+    set activities lput (activity-descriptor my-school learning-motive) activities
+  ]
+
 
 ;leisure
   if slice-of-the-day = "evening" or not is-working-day-for-me?  
@@ -220,4 +230,3 @@ to select-activity
   set current-motivation motive-of c-a
   
 end
-
