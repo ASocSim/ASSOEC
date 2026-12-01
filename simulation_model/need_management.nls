@@ -246,22 +246,18 @@ to-report SUE-financial-survival [ad]
 
   ;; to get food we spend money, which hurts financial survival a little
     if motive = food-motive [
-       let money-left-over [amount-of-household-capital] of my-home - eating-costs
+      ; let money-left-over [amount-of-household-capital] of my-home - eating-costs
        ; If we spend all our money, financial-survival will drop to 0
-       ifelse money-left-over <= 0 [
-         report (- financial-survival-satisfaction-level)
-       ][
+      ; ifelse money-left-over <= 0 [
+      ;   report (- financial-survival-satisfaction-level)
       ;uncomment here if you want lifelike famine issues (buying food bankrupts people)
        ;report (- min (list (money-left-over / eating-costs) 1))
-       report -0.2 
-       ]]
+       report -0.3 ]
 
     if motive = leisure-motive [
       report -0.3
     ]
 
-
-  
   ;add decrease in finances for kids going to school NEEDS ONLY
   ;actual financial decrease not implemented
    if ([gathering-type] of gp = "school" and current-motivation = learning-motive) [report -0.1]
