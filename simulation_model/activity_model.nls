@@ -348,7 +348,7 @@ to-report is-caring-for-the-sick-at-home?
 end
 
 to-report is-caring-for-the-sick-at-hospital?
-  report current-motivation = care-motive and is-at-hospital?
+  report current-motivation = hospital-visit-motive ; and is-at-hospital?
 end
 
 ;check if they go to their hospital or other hospital

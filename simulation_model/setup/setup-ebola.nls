@@ -7,13 +7,8 @@
 ;; values and needs, and finally build the friendship network and the metrics
 ;; tables.
 ;;
-;; Much of the COVID setup survives here commented out - infecting a first
-;; generation, phasing out measures, buses and shared cars - and is left in place
-;; as the reference for what the Ebola equivalents will need to do.
-;;
 ;; @see gathering_points.nls
 ;; @see people_management.nls
-;; @see docs/WIP_ISSUES.md
 
 
 __includes ["scenarios.nls" "setup/household-configuration.nls" "information_mill.nls"]
@@ -607,10 +602,8 @@ end
 ;; from the people who name it as their workplace.
 ;;
 ;; @context observer
-;; @side-effects sets `my-work` on people and `hired-workers` on places
-;; @todo Vacancies are hardcoded per place type at creation, and there is no
-;; filter for working age.
 ;;remember women are assigned my-work as my-home by default at creation, men who have no work yet have my-work = 0
+
 to  setup-worker-relation-to-gathering-point
   
   ;;TODO add filter to only people of working age
@@ -663,7 +656,7 @@ to  setup-worker-relation-to-gathering-point
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = 0]
+      let potential-workers people with [my-work = 0 and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-leisure-point self
@@ -683,7 +676,7 @@ to  setup-worker-relation-to-gathering-point
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = my-home]
+      let potential-workers people with [my-work = my-home and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-traditional-healer self
@@ -742,7 +735,7 @@ ask civil-societies
     while [vacancies > 0]
 
     [
-      let potential-workers people with [my-work = 0 and is-male?]
+      let potential-workers people with [my-work = 0 and is-male? and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-church self
@@ -783,7 +776,7 @@ ask civil-societies
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = 0 and is-male?]
+      let potential-workers people with [my-work = 0 and is-male? and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-school self

@@ -264,7 +264,7 @@ end
 
 
 to kill-person 
-  ;set #infected #infected - 1
+  set #infected #infected - 1
   ;set #hospitalised #hospitalised - 1
   ;set #non-hospitalised #non-hospitalised - 1
   set #dead-people #dead-people + 1

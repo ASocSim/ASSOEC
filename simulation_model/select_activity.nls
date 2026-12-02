@@ -144,8 +144,25 @@ if ( not is-observing-critical-symptoms?)
     if my-traditional-healer != nobody and any? [hired-workers] of my-traditional-healer [
       set activities (lput (activity-descriptor my-traditional-healer spiritual-motive) activities)
     ]
+
+
+  ;Hospital visits use a separate motive from caring at a relative's home.
+
+  let hospitalized-relatives my-relatives with [
+    is-currently-allocated-a-bed-in-hospital? and epistemic-state-medicine = 1
   ]
-  ;TO DO logic here for hospital caring
+  if epistemic-state-medicine = 1 and any? hospitalized-relatives [
+    let relative-hospital [my-hospital] of one-of hospitalized-relatives
+    if relative-hospital != nobody [
+      set activities lput (activity-descriptor relative-hospital hospital-visit-motive) activities
+    ]
+  ]
+]
+
+
+
+
+
 
 
 
