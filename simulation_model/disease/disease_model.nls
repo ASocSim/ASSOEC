@@ -6,8 +6,8 @@ globals [
   #hospitalised
   #non-hospitalised
   
-  #people-saved-by-hospitalization 
-  #people-dying-due-to-lack-of-hospitalization
+  #people-saved-by-hospitalisation 
+  #people-dying-due-to-lack-of-hospitalisation
   
   #safely-buried
   #unsafely-buried
@@ -110,8 +110,8 @@ end
 to-report is-severe-infection-state? [in]
    if is-timed-state? in [report is-infected-infection-status? state-of-timed-state in]
   if in = "infected-stage-2"
-  or in = "hospitalized"
-  or in = "non-hospitalized"
+  or in = "hospitalised"
+  or in = "non-hospitalised"
   [report true]
   
 if in = "healthy"
@@ -204,11 +204,23 @@ end
 
 
 to-report has-internally-visible-symptoms?  
-  ifelse infection-status = "hospitalised"
+  if infection-status = "hospitalised"
   or infection-status = "infected-stage-2"
-  [report true]  
-  [report false]
-  
+  [ report true ]
+
+  if infection-status = "healthy"
+  or infection-status = "just-contaminated"
+  or infection-status = "infected-stage-1"
+  or infection-status = "infected-stage-1.5"
+  or infection-status = "non-hospitalised"
+  or infection-status = "h-to-immune"
+  or infection-status = "immune"
+  or infection-status = "dead-infectious"
+  or infection-status = "safe-burial"
+  or infection-status = "unsafe-burial"
+  or infection-status = "removed"
+  [ report false ]
+
   error (sentence "not implemented for:" infection-status)
 end
 

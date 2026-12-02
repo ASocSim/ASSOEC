@@ -34,7 +34,7 @@ set activities []
 
   let ret []
     foreach activities [ activity ->
-      set ret fput (lput false activity) ret
+      set ret fput activity ret
   ]
   report ret
 
@@ -44,7 +44,7 @@ set activities []
 ;;patients stay in hospital until they die or are discharged immune; checked before the
 ;;healthy-people block so that a recovering patient does not leave for a funeral
 if infection-status = in-hospital-infection-status or infection-status = hospitalised-to-immune-infection-status [
-  report (list (list my-hospital treatment-motive false))
+  report (list (list my-hospital treatment-motive ))
 ]
 
 
@@ -73,7 +73,7 @@ if ( not is-observing-critical-symptoms?)
   
     let ret []
     foreach activities [ activity ->
-      set ret fput (lput false activity) ret
+      set ret fput activity ret
   ]
   report ret
     ]
@@ -205,7 +205,7 @@ set activities (list (list my-home rest-motive))
 
   let ret []
   foreach activities [ activity ->
-    set ret fput (lput false activity) ret
+    set ret fput activity ret
   ]
   report ret
 

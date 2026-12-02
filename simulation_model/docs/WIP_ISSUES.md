@@ -56,21 +56,6 @@ There is no explicit action for caring at the hospital, which is what female rel
 
 
 
-
-### `social-distancing-of`
-
-[activity_model.nls](../activity_model.nls)
-
-Reads `item 2` of an activity descriptor, but `activity-descriptor` builds a
-two-element list. The third element is appended later, and only for descriptors
-that pass through `my-available-activity-descriptors`, where it is hardcoded to
-`false`. A descriptor built anywhere else raises an index error here. The
-question in the original comment - "Why only 2 elements in the returned list?" -
-is still open, and the answer decides whether the flag belongs in
-`activity-descriptor` itself.
-
-
-
 ## Smaller things, noted in the code rather than here
 
 - `update-people-mind` recomputes epistemic status for the whole population once

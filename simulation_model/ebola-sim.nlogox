@@ -156,8 +156,8 @@ while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</butto
     <monitor x="2868" precision="17" y="303" height="60" fontSize="11" width="121">#dead-people</monitor>
     <monitor x="2868" precision="17" y="370" height="60" fontSize="11" width="121">#dead-females</monitor>
     <monitor x="2868" precision="17" y="437" height="60" fontSize="11" width="121">#dead-males</monitor>
-    <monitor x="3003" precision="17" y="25" height="60" fontSize="11" width="291">#people-saved-by-hospitalization</monitor>
-    <monitor x="3003" precision="17" y="178" height="60" fontSize="11" width="291">#people-dying-due-to-lack-of-hospitalization</monitor>
+    <monitor x="3003" precision="17" y="25" height="60" fontSize="11" width="291">#people-saved-by-hospitalisation</monitor>
+    <monitor x="3003" precision="17" y="178" height="60" fontSize="11" width="291">#people-dying-due-to-lack-of-hospitalisation</monitor>
     <monitor x="3003" precision="17" y="101" height="60" fontSize="11" width="291">#denied-requests-for-hospital-beds</monitor>
     <button x="10" actionKey="S" y="89" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="101" display="setup">setup-ebola</button>
     <note x="1481" y="20" backgroundDark="0" fontSize="16" width="182" markdown="false" height="36" textColorDark="-1" textColorLight="-2674135" backgroundLight="0">Disease Model</note>
