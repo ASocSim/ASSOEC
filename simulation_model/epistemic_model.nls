@@ -24,6 +24,11 @@ globals
   ;#ratio-willing-to-trust-institutional-advice
 ]
 
+;this is used to assign a random discrete epi state
+to-report random-epistemic-state
+  report one-of [-1 0 1]
+end
+
 
 to spread-information
 ;disable if switch is off
@@ -145,9 +150,7 @@ ask listener [
     error (word "Unknown message topic: " topic)
   ]
 
-  let updated-belief max (list -1 (min (list 1
-    (current-belief + message-value * influence)
-  )))
+  let updated-belief next-discrete-belief current-belief message-value influence
   if topic = "hospital" [ set epistemic-state-hospital updated-belief ]
   if topic = "medicine" [ set epistemic-state-medicine updated-belief ]
   if topic = "ebola" [ set epistemic-state-ebola updated-belief ]
@@ -156,12 +159,31 @@ ask listener [
 
 end
 
+to-report next-discrete-belief [belief message-value influence]
+  if not member? belief [-1 0 1] [
+    error (word "Invalid epistemic state: " belief)
+  ]
+  if not member? message-value [-1 0 1] [
+    error (word "Invalid epistemic message value: " message-value)
+  ]
+
+  let direction message-value * influence
+  if direction = 0 [ report belief ]
+
+  if random-float 1 < abs direction [
+    if direction > 0 [ report min (list 1 (belief + 1)) ]
+    report max (list -1 (belief - 1))
+  ]
+
+  report belief
+end
+
 
 
 
 to send-message-person
 ;message has content and source
-  ;people share their messages if their opinion has shifted significantly
+  ;people share their messages when their opinion category changes
   ;exceptions are radios, and healthcare workers (priests have asymmetric power, not modeled here but later)
   ;an agent cannot tell another agent about the same belief twice within 12 ticks
   let excluded-speakers (turtle-set healthcare-workers ) ; priests
@@ -182,7 +204,7 @@ to send-message-person
       let message-value item 2 message-data
       let previous-value item 3 message-data
 
-      if abs (message-value - previous-value) >= 0.2 [
+      if message-value != previous-value [
         let listeners my-trustees with [
           member? self people and current-activity = location
         ]
@@ -242,16 +264,16 @@ end
 
 
 to-report not-going-to-unsafe-burials
-;;only people with near absolute trust in government institutions will choose not to attend a dear one funeral
-  if epistemic-state-SDB >= 0.98 and epistemic-state-ebola <= -0.4 [
+;;only people with the strongest pro-SDB and anti-Ebola beliefs avoid unsafe burials
+  if epistemic-state-SDB = 1 and epistemic-state-ebola = -1 [
     report true
   ]
     report false
 end
 
 to-report unwilling-to-go-hospital
-;threshold level at 85% to not go to hospital under any circumstance determined by needs or social influence
-  if epistemic-state-hospital <= -0.4[
+;only the strongest anti-hospital belief prevents hospital seeking under any circumstance
+  if epistemic-state-hospital = -1[
     report true
   ]
     report false

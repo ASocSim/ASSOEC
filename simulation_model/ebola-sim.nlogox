@@ -161,7 +161,7 @@ while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</butto
     <monitor x="3003" precision="17" y="101" height="60" fontSize="11" width="291">#denied-requests-for-hospital-beds</monitor>
     <button x="10" actionKey="S" y="89" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="101" display="setup">setup-ebola</button>
     <note x="1481" y="20" backgroundDark="0" fontSize="16" width="182" markdown="false" height="36" textColorDark="-1" textColorLight="-2674135" backgroundLight="0">Disease Model</note>
-    <slider x="1485" step="0.01" y="70" max="1" display="CFR" height="50" min="0" direction="Horizontal" default="0.64" variable="CFR" width="249" sizeVersion="0"></slider>
+    <slider x="1485" step="0.01" y="70" max="1" display="CFR" height="50" min="0" direction="Horizontal" default="0.46" variable="CFR" width="249" sizeVersion="0"></slider>
     <monitor x="1753" precision="17" y="53" height="60" fontSize="11" width="100">r0</monitor>
     <plot x="1485" autoPlotX="true" yMax="10.0" autoPlotY="false" y="143" xMin="0.0" height="415" legend="true" xMax="10.0" yMin="0.0" width="477" display="population status">
       <setup></setup>
@@ -464,28 +464,6 @@ As simplifications: each person relates to a fix set of spaces over time (same s
         <update>plot mean [social-safety-satisfaction-level] of people with [is-female?]</update>
       </pen>
     </plot>
-    <plot x="5" autoPlotX="true" yMax="-0.5" autoPlotY="true" yAxis="need satisfaction" y="1423" xMin="0.0" height="390" legend="true" xMax="1.0" yMin="-0.5" width="506" xAxis="time" display="average need satisfaction difference">
-      <setup></setup>
-      <update></update>
-      <pen interval="1.0" mode="0" display="sleep" color="-14070903" legend="true">
-        <setup></setup>
-        <update>plot ( mean [sleep-satisfaction-level]
-  of people with [is-female?]) -
-(mean [sleep-satisfaction-level] 
-  of people with [is-male?])</update>
-      </pen>
-      <pen interval="1.0" mode="0" display="just 0" color="-7500403" legend="true">
-        <setup></setup>
-        <update>plot 0</update>
-      </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14439633" legend="true">
-        <setup></setup>
-        <update>plot ( mean [family-belonging-satisfaction-level]
-    of people with [is-female?]) -
-(mean [family-belonging-satisfaction-level] 
-  of people with [is-male?])</update>
-      </pen>
-    </plot>
     <plot x="528" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="553" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="464" xAxis="time" display="standard deviation need satisfaction">
       <setup></setup>
       <update></update>
@@ -590,11 +568,9 @@ save-world-state</button>
     <switch x="770" y="143" height="40" on="false" variable="show-social-links?" width="137" display="show-social-links?"></switch>
     <switch x="914" y="144" height="40" on="false" variable="show-trust-links?" width="137" display="show-trust-links?"></switch>
     <slider x="734" step="1" y="485" max="100" width="250" display="#other-disease-patients-at-start" height="50" min="0" direction="Horizontal" default="10.0" variable="#other-disease-patients-at-start"></slider>
-    <switch x="870" y="21" height="40" on="false" variable="information-mill?" width="129" display="information-mill?"></switch>
     <button x="10" y="409" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="101" display="3 Months Run"><![CDATA[let starting-day current-day
 let end-day starting-day + 84
 while [current-day <= end-day] [ go ]]]></button>
-    <note x="1932" y="1173" backgroundDark="0" fontSize="16" width="216" markdown="false" height="26" textColorDark="-1" textColorLight="-955883" backgroundLight="0">Economic Model</note>
     <plot x="2174" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1232" xMin="0.0" height="278" legend="true" xMax="10.0" yMin="0.0" width="397" display="Households budget">
       <setup></setup>
       <update></update>
@@ -616,10 +592,71 @@ while [current-day <= end-day] [ go ]]]></button>
     <slider x="1903" step="1" y="1537" max="10" width="250" display="hospital-stay-costs" height="50" min="0" direction="Horizontal" default="6.0" variable="hospital-stay-costs"></slider>
     <note x="1189" y="258" backgroundDark="0" fontSize="16" width="150" markdown="false" height="35" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Interventions</note>
     <switch x="1188" y="300" height="40" on="false" variable="enforce-SDB?" width="110" display="enforce-SDB?"></switch>
-    <switch x="1194" y="353" height="40" on="true" variable="government-message-priests?" width="201" display="government-message-priests?"></switch>
-    <switch x="1187" y="525" height="40" on="true" variable="government-message-radios?" width="198" display="government-message-radios?"></switch>
-    <slider x="1188" step="1" y="464" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="53.0" variable="n-radio-listeners"></slider>
-    <slider x="1188" step="1" y="404" max="10" width="250" display="n-radios" height="50" min="1" direction="Horizontal" default="5.0" variable="n-radios"></slider>
+    <note x="2624" y="606" backgroundDark="0" fontSize="16" width="208" markdown="false" height="38" textColorDark="-1" textColorLight="-13210332" backgroundLight="0">Information Mill</note>
+    <switch x="2864" y="603" height="40" on="false" variable="information-mill?" width="129" display="information-mill?"></switch>
+    <switch x="2623" y="672" height="40" on="true" variable="government-message-priests?" width="201" display="government-message-priests?"></switch>
+    <slider x="2623" step="1" y="723" max="10" width="250" display="n-radios" height="50" min="1" direction="Horizontal" default="5.0" variable="n-radios"></slider>
+    <slider x="2623" step="1" y="783" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="53.0" variable="n-radio-listeners"></slider>
+    <switch x="2623" y="844" height="40" on="true" variable="government-message-radios?" width="198" display="government-message-radios?"></switch>
+    <note x="1932" y="1173" backgroundDark="0" fontSize="16" width="216" markdown="false" height="58" textColorDark="-1" textColorLight="-955883" backgroundLight="0">Economic Model (DEPRECATED)</note>
+    <plot x="5" autoPlotX="true" yMax="-0.5" autoPlotY="true" yAxis="need satisfaction" y="1423" xMin="0.0" height="390" legend="true" xMax="1.0" yMin="-0.5" width="506" xAxis="time" display="average need satisfaction difference">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="sleep" color="-14070903" legend="true">
+        <setup></setup>
+        <update>plot ( mean [sleep-satisfaction-level]
+  of people with [is-female?]) -
+(mean [sleep-satisfaction-level] 
+  of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="just 0" color="-7500403" legend="true">
+        <setup></setup>
+        <update>plot 0</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="family-belonging" color="-14439633" legend="true">
+        <setup></setup>
+        <update>plot ( mean [family-belonging-satisfaction-level]
+    of people with [is-female?]) -
+(mean [family-belonging-satisfaction-level] 
+  of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="social safety" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot ( mean [social-safety-satisfaction-level] of people with [is-female?]) - (mean [social-safety-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="physical safety" color="-955883" legend="true">
+        <setup></setup>
+        <update>plot ( mean [physical-safety-satisfaction-level] of people with [is-female?]) - (mean [physical-safety-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="providing" color="-6459832" legend="true">
+        <setup></setup>
+        <update>plot ( mean [providing-satisfaction-level] of people with [is-female?]) - (mean [providing-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="health" color="-1184463" legend="true">
+        <setup></setup>
+        <update>plot ( mean [health-satisfaction-level] of people with [is-female?]) - (mean [health-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="financial survival" color="-10899396" legend="true">
+        <setup></setup>
+        <update>plot ( mean [financial-survival-satisfaction-level] of people with [is-female?]) - (mean [financial-survival-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="group belonging" color="-13840069" legend="true">
+        <setup></setup>
+        <update>plot ( mean [group-belonging-satisfaction-level] of people with [is-female?]) - (mean [group-belonging-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="social status" color="-14835848" legend="true">
+        <setup></setup>
+        <update>plot ( mean [social-status-satisfaction-level] of people with [is-female?]) - (mean [social-status-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="food" color="-11221820" legend="true">
+        <setup></setup>
+        <update>plot ( mean [food-satisfaction-level] of people with [is-female?]) - (mean [food-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="autonomy" color="-13791810" legend="true">
+        <setup></setup>
+        <update>plot ( mean [autonomy-satisfaction-level] of people with [is-female?]) - (mean [autonomy-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+    </plot>
   </widgets>
   <info>## WHAT IS IT?
 
