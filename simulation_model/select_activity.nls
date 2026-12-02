@@ -34,7 +34,7 @@ set activities []
 
   let ret []
     foreach activities [ activity ->
-      set ret fput (lput false activity) ret
+      set ret fput activity ret
   ]
   report ret
 
@@ -44,7 +44,7 @@ set activities []
 ;;patients stay in hospital until they die or are discharged immune; checked before the
 ;;healthy-people block so that a recovering patient does not leave for a funeral
 if infection-status = in-hospital-infection-status or infection-status = hospitalised-to-immune-infection-status [
-  report (list (list my-hospital treatment-motive false))
+  report (list (list my-hospital treatment-motive ))
 ]
 
 
@@ -60,20 +60,20 @@ if ( not is-observing-critical-symptoms?)
   if am-I-mourning? ;;and not enforce-SDB?
   [
 
-    if attending_sdb? [ ;and epistemic-state-SDB >= 0.2
+    if attending_sdb? [
     ;;this activity is available only if the decease has a SDB
     set activities (lput (activity-descriptor funeral-cemetery SDB-motive) activities)
     ]
 
       ;; if I'm ok with unsafe burial
-      if not not-going-to-unsafe-burials [ ;and epistemic-state-SDB < 0.2
+      if not not-going-to-unsafe-burials [
         set activities (lput (activity-descriptor funeral-cemetery funeral-motive) activities)
       ]
 
   
     let ret []
     foreach activities [ activity ->
-      set ret fput (lput false activity) ret
+      set ret fput activity ret
   ]
   report ret
     ]
@@ -84,8 +84,8 @@ if ( not is-observing-critical-symptoms?)
   ;from store any day except sundays
    if ( slice-of-the-day = "morning" or slice-of-the-day = "afternoon" and day-of-the-week != "sunday") [
     if my-store != nobody and any? [hired-workers] of my-store
-      and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets [
-  set activities lput (activity-descriptor my-store food-motive) activities
+     ; and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets 
+      [ set activities lput (activity-descriptor my-store food-motive) activities
 ]
   ]
   ;get food
@@ -93,7 +93,8 @@ if ( not is-observing-critical-symptoms?)
   if ( slice-of-the-day = "morning" or slice-of-the-day = "afternoon" and day-of-the-week = "saturday")
     [
       if my-market != nobody and any? [hired-workers] of my-market
-        and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets [
+     ;   and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets 
+      [
   set activities lput (activity-descriptor my-market food-motive) activities
 ]
     ]
@@ -103,6 +104,16 @@ if ( not is-observing-critical-symptoms?)
   [
       set activities (lput (activity-descriptor my-work work-motive) activities)
   ]  
+
+  ;potential students can attend a staffed school on weekday mornings and afternoons
+  if potential-student?
+    and (slice-of-the-day = "morning" or slice-of-the-day = "afternoon")
+    and is-working-day-for-me?
+    and my-school != nobody
+    and any? [hired-workers] of my-school
+  [
+    set activities lput (activity-descriptor my-school learning-motive) activities
+  ]
 
 
 ;leisure
@@ -125,17 +136,35 @@ if ( not is-observing-critical-symptoms?)
 
   
   ;care for the sick
-  ;if i have a sick relative, and I am female, I care for them (at home)
-  ;note that networks homes now coincides with relatives, this is a placeholder for when we have social networks
+  ;if i have a sick relative, and I am female, I can care for them at their home
   if (any? my-sick-relatives) and is-female?
   [
-    set activities lput (activity-descriptor one-of my-networks-homes care-motive) activities
+    set activities lput (activity-descriptor [my-home] of one-of my-sick-relatives care-motive) activities
   
     if my-traditional-healer != nobody and any? [hired-workers] of my-traditional-healer [
       set activities (lput (activity-descriptor my-traditional-healer spiritual-motive) activities)
     ]
+
+
+  ;Hospital visits use a separate motive from caring at a relative's home.
+
+  let hospitalized-relatives my-relatives with [
+    is-currently-allocated-a-bed-in-hospital? and epistemic-state-medicine = 1
   ]
-  ;TO DO logic here for hospital caring
+  if epistemic-state-medicine = 1 and any? hospitalized-relatives [
+    let relative-hospital [my-hospital] of one-of hospitalized-relatives
+    if relative-hospital != nobody [
+      set activities lput (activity-descriptor relative-hospital hospital-visit-motive) activities
+    ]
+  ]
+]
+
+
+
+
+
+
+
 
 
   ;attend religious gathering,
@@ -194,7 +223,7 @@ set activities (list (list my-home rest-motive))
 
   let ret []
   foreach activities [ activity ->
-    set ret fput (lput false activity) ret
+    set ret fput activity ret
   ]
   report ret
 
@@ -220,4 +249,3 @@ to select-activity
   set current-motivation motive-of c-a
   
 end
-

@@ -7,13 +7,8 @@
 ;; values and needs, and finally build the friendship network and the metrics
 ;; tables.
 ;;
-;; Much of the COVID setup survives here commented out - infecting a first
-;; generation, phasing out measures, buses and shared cars - and is left in place
-;; as the reference for what the Ebola equivalents will need to do.
-;;
 ;; @see gathering_points.nls
 ;; @see people_management.nls
-;; @see docs/WIP_ISSUES.md
 
 
 __includes ["scenarios.nls" "setup/household-configuration.nls" "information_mill.nls"]
@@ -47,6 +42,7 @@ to setup-ebola
   
   setup-gathering-points-as-turtle-sets
   create-all-households
+  setup-potential-students
   layout-gathering-points
   setup-relation-to-gathering-points
   setup-worker-relation-to-gathering-point
@@ -404,10 +400,10 @@ to setup-person [current-home l-sex displacement-status]
 
     ;epistemic states A,B and C
     ;template
-    set epistemic-state-hospital (random-float 1) - 0.5
-    set epistemic-state-medicine (random-float 1) - 0.5
-    set epistemic-state-ebola (random-float 1) - 0.5
-    set epistemic-state-SDB (random-float 1) - 0.5
+    set epistemic-state-hospital random-epistemic-state
+    set epistemic-state-medicine random-epistemic-state
+    set epistemic-state-ebola random-epistemic-state
+    set epistemic-state-SDB random-epistemic-state
 
     set last-shared-hospital epistemic-state-hospital
     set last-shared-medicine epistemic-state-medicine
@@ -445,6 +441,18 @@ to setup-person [current-home l-sex displacement-status]
     set what-my-network-did-weekend []
     
     set  events-to-process (list)
+  ]
+end
+
+;; Randomly select one tenth of the population as potential students.
+;;
+;; @context observer
+;; @side-effects sets `potential-student?` on every person
+to setup-potential-students
+  ask people [set potential-student? false]
+  let number-of-potential-students floor (count people / 10)
+  ask n-of number-of-potential-students people [
+    set potential-student? true
   ]
 end
 
@@ -594,10 +602,8 @@ end
 ;; from the people who name it as their workplace.
 ;;
 ;; @context observer
-;; @side-effects sets `my-work` on people and `hired-workers` on places
-;; @todo Vacancies are hardcoded per place type at creation, and there is no
-;; filter for working age.
 ;;remember women are assigned my-work as my-home by default at creation, men who have no work yet have my-work = 0
+
 to  setup-worker-relation-to-gathering-point
   
   ;;TODO add filter to only people of working age
@@ -650,7 +656,7 @@ to  setup-worker-relation-to-gathering-point
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = 0]
+      let potential-workers people with [my-work = 0 and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-leisure-point self
@@ -670,7 +676,7 @@ to  setup-worker-relation-to-gathering-point
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = my-home]
+      let potential-workers people with [my-work = my-home and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-traditional-healer self
@@ -729,7 +735,7 @@ ask civil-societies
     while [vacancies > 0]
 
     [
-      let potential-workers people with [my-work = 0 and is-male?]
+      let potential-workers people with [my-work = 0 and is-male? and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-church self
@@ -770,7 +776,7 @@ ask civil-societies
   [ 
     while [vacancies > 0]
     [
-      let potential-workers people with [my-work = 0 and is-male?]
+      let potential-workers people with [my-work = 0 and is-male? and not displaced?]
       if (count potential-workers = 0) [stop]
       let potential-worker one-of potential-workers
       let hiring-school self
@@ -876,6 +882,5 @@ to setup-activity-animate-positions
     ]
   ]
 end
-
 
 

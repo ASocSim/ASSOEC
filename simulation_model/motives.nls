@@ -52,6 +52,10 @@ to-report visit-motive
   report "visit"
 end
 
+to-report hospital-visit-motive
+  report "visit hospitalised relative"
+end
+
 to-report care-motive
   report "care"
 end

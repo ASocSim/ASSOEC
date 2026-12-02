@@ -16,22 +16,22 @@ to-report ebola-contagion-factor-between [infector susceptible context]
   
   let integral abs ebo-gamma-interal (t / 4) ((t + 1) / 4)
   
-  let R 5.75 ; 2; is this the epidemiological R?
+  let R 5.75
   
-  let s-g infection-scale-factor ;[gender] of susceptible  ;NOT SURE WHY THIS DOES NOT WORK, MIGHT HAVE SOMETHING TO DO WITH AGENT PROPERTIES
+  let s-g infection-scale-factor ;[gender] of susceptible
   let a-s-i ebo-relative-infection-rate-of-infection-status [infection-status] of infector
   let B-n infection-rate-of context
   
   let lambda R * a-s-i * B-n * integral / I-a-s
-  
   ;let lambda R * S-a-s * A-s-i * B-n * integral / I-a-s
+  
   let result 1 - exp (- lambda)
   
   report result
 end 
 
-;;susceptibility age caetgories removed, all equally likely
-to-report infection-scale-factor; [gender]
+;;males and females equally likely to spread contagion
+to-report infection-scale-factor
   report 1
   ;might need this for gender later
 end

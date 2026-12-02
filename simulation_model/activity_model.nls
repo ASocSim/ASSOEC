@@ -51,73 +51,77 @@ to execute-activity-effect
 end
 
 to update-resources-based-on-current-activity [c-a]
-  let loc location-of c-a
-  let motive motive-of c-a
+  stop
+;   let loc location-of c-a
+;   let motive motive-of c-a
 
-  if (motive = work-motive and [gathering-type] of loc = [gathering-type] of my-work)
-  [
-      set my-current-income my-current-income + my-expected-income
+;   if (motive = work-motive and [gathering-type] of loc = [gathering-type] of my-work)
+;   [
+;       set my-current-income my-current-income + my-expected-income
 
-    ;  if(not member? my-home male-only-homes)
-        earn-household-capital my-expected-income
- ;       set my-current-income 0
-]
+;     ;  if(not member? my-home male-only-homes)
+;         earn-household-capital my-expected-income
+;  ;       set my-current-income 0
+; ]
 
-    if (motive = food-motive)
-[
-    if ([gathering-type] of loc = [gathering-type] of my-store or [gathering-type] of loc = [gathering-type] of my-market)
-    [
-;;also handles gain of working in farms
-;;this could be adapted to decreasing food rations to be bought, but for now it will do      
-      let expense amount-of-rations-I-buy-when-going-to-stores-or-markets * price-of-rations
-      set my-current-income my-current-income - expense
-      if my-current-income <= 0 [set my-current-income 0]
+;     if (motive = food-motive)
+; [
+;     if ([gathering-type] of loc = [gathering-type] of my-store or [gathering-type] of loc = [gathering-type] of my-market)
+;     [
+; ;;also handles gain of working in farms
+; ;;this could be adapted to decreasing food rations to be bought, but for now it will do      
+;       let expense amount-of-rations-I-buy-when-going-to-stores-or-markets * price-of-rations
+;       set my-current-income my-current-income - expense
+;       if my-current-income <= 0 [set my-current-income 0]
 
-      ;if(not member? my-home male-only-homes)
-        depleat-household-capital expense
-    ]
-]
+;       ;if(not member? my-home male-only-homes)
+;         depleat-household-capital expense
+;     ]
+; ]
 
-;; costs of funeral rites
-;we assume that cohabitants of the deceased displaced will pay for his funeral
+; ;; costs of funeral rites
+; ;we assume that cohabitants of the deceased displaced will pay for his funeral
 
-;;placeholder costs of going to hospital (e.g. travel, we know ebola care should be free)
-  if (motive = treatment-motive) [
-    if ([gathering-type] of loc = [gathering-type] of my-hospital)[
-      depleat-household-capital hospital-stay-costs
-    ] 
-  ]
-;;placeholder costs of going to leisure place
-if (motive = leisure-motive) [
-  if ([gathering-type] of loc = [gathering-type] of my-leisure-point) [
-    depleat-household-capital cost-of-leisure
-  ] 
-;;placeholder costs of sending kids to school
+; ;;placeholder costs of going to hospital (e.g. travel, we know ebola care should be free)
+;   if (motive = treatment-motive) [
+;     if ([gathering-type] of loc = [gathering-type] of my-hospital)[
+;       depleat-household-capital hospital-stay-costs
+;     ] 
+;   ]
+; ;;placeholder costs of going to leisure place
+; if (motive = leisure-motive) [
+;   if ([gathering-type] of loc = [gathering-type] of my-leisure-point) [
+;     depleat-household-capital cost-of-leisure
+;   ] 
+; ;;placeholder costs of sending kids to school
 
-]
+; ]
 
 end
 
 
 to adjust-household-capital [change]
-  let household my-home
-  ask household [
-    set amount-of-household-capital
-      max (list -5 (min (list 5 (amount-of-household-capital + change))))
-  ]
+  stop
+;   let household my-home
+;   ask household [
+;     set amount-of-household-capital
+;       max (list -5 (min (list 5 (amount-of-household-capital + change))))
+;   ]
 end
 
 
 to earn-household-capital [earnings]
-  adjust-household-capital earnings
+  stop
+;   adjust-household-capital earnings
 end
 
 to depleat-household-capital [expense]
-  if not any? [gatherers] of my-home [
-    error "Cannot charge an empty household"
-  ]
+  stop
+;   if not any? [gatherers] of my-home [
+;     error "Cannot charge an empty household"
+;   ]
 
-  adjust-household-capital (0 - expense)
+;   adjust-household-capital (0 - expense)
 end
 
 
@@ -134,8 +138,6 @@ end
 ;; @return a two-element list, read back with `location-of` and `motive-of`
 ;; @see location-of
 ;; @see motive-of
-;; @note Descriptors gain a third element - a social-distancing flag - only later,
-;; where `my-available-activity-descriptors` appends `false` to each of them.
 to-report activity-descriptor [a-gathering-point a-motive]
   if not is-gathering-point? a-gathering-point [error (sentence a-gathering-point "should be a gathering point")]
 
@@ -158,18 +160,6 @@ end
 ;; @return a motive string
 to-report motive-of [an-activity-descriptor]
   report item 1 an-activity-descriptor
-end
-
-;; Work in progress.
-;;
-;; work in progress
-;;
-;; @param an-activity-descriptor  work in progress
-;; @return work in progress
-;; @todo Reads a third element that `activity-descriptor` never creates. See
-;; docs/WIP_ISSUES.md#social-distancing-of.
-to-report social-distancing-of [an-activity-descriptor]
-  report item 2 an-activity-descriptor
 end
 
 
@@ -358,7 +348,7 @@ to-report is-caring-for-the-sick-at-home?
 end
 
 to-report is-caring-for-the-sick-at-hospital?
-  report current-motivation = care-motive and is-at-hospital?
+  report current-motivation = hospital-visit-motive ; and is-at-hospital?
 end
 
 ;check if they go to their hospital or other hospital
@@ -441,7 +431,7 @@ to perform-people-activities
 
   ask people [
     execute-activity-effect
-    update-needs-for-playing (list current-activity current-motivation false) ;false PREVIOUSLY is-I-apply-social-distancing?
+    update-needs-for-playing (list current-activity current-motivation)
   ]
   ; people are moved onto the place they picked by `update-display`, which `go`
   ; runs straight after this
