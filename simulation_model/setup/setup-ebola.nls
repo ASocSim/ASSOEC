@@ -399,16 +399,9 @@ to setup-person [current-home l-sex displacement-status]
     set my-cemetery nobody
 
     ;epistemic states A,B and C
-    ;template
-    set epistemic-state-hospital random-epistemic-state
-    set epistemic-state-medicine random-epistemic-state
-    set epistemic-state-ebola random-epistemic-state
-    set epistemic-state-SDB random-epistemic-state
 
-    set last-shared-hospital epistemic-state-hospital
-    set last-shared-medicine epistemic-state-medicine
-    set last-shared-ebola epistemic-state-ebola
-    set last-shared-SDB epistemic-state-SDB
+    set-initial-epistemic-states
+
     
     ;;money handling
     set my-current-income 0
@@ -442,6 +435,25 @@ to setup-person [current-home l-sex displacement-status]
     
     set  events-to-process (list)
   ]
+end
+
+to set-initial-epistemic-states
+    ifelse randomise-initial-epistemic-states? [
+    set epistemic-state-hospital random-epistemic-state
+    set epistemic-state-medicine random-epistemic-state
+    set epistemic-state-ebola random-epistemic-state
+    set epistemic-state-SDB random-epistemic-state
+    ] [
+    set epistemic-state-hospital hospital-epistemic-state
+    set epistemic-state-medicine medicine-epistemic-state
+    set epistemic-state-ebola ebola-epistemic-state
+    set epistemic-state-SDB SDB-epistemic-state
+    ]
+
+    set last-shared-hospital epistemic-state-hospital
+    set last-shared-medicine epistemic-state-medicine
+    set last-shared-ebola epistemic-state-ebola
+    set last-shared-SDB epistemic-state-SDB
 end
 
 ;; Randomly select one tenth of the population as potential students.
@@ -606,8 +618,6 @@ end
 
 to  setup-worker-relation-to-gathering-point
   
-  ;;TODO add filter to only people of working age
-
   ask hospitals
   [ 
     let hiring-hospital self

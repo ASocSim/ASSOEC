@@ -19,9 +19,6 @@ __includes ["epistemic-profiles.nls"]
 globals
 [
   ;globals prep, not used
-  ;#ebola-business-believers
-  ;#ratio-willing-to-trust-hospital
-  ;#ratio-willing-to-trust-institutional-advice
 ]
 
 ;this is used to assign a random discrete epi state
