@@ -28,29 +28,56 @@ to-report transition-ebo [s]
   ;safety net: a plain (untimed) exposure still gets a full incubation period
   if s = just-exposed-infection-status [report stochastic-fsm-transition (list (list timed-state just-exposed-infection-status tau-incubation-ebo))]
 
+  ;from here on, timed states have run out, and untimed states last a single tick
+  let state ifelse-value is-timed-state? s [state-of-timed-state s] [s]
+
+;handle people choosing to go to hospital at stage 1
+  if (state = exposed-to-stage-one-infection-status or state = stage-one-to-stage-two-infection-status
+  ;handle people who are hospiedalised at stage 2
+   or state = stage-two-infection-status)
+
+    and current-activity = my-hospital
+    and current-motivation = treatment-motive
+    and is-currently-allocated-a-bed-in-hospital?
+  [
+    ;they all go to hospitalised state
+    report stochastic-fsm-transition
+      (list (list timed-state in-hospital-infection-status tau-h-to-death-or-recovery))
+  ]
+
+
+
+
   ;time management
   if is-timed-state? s and time-of-timed-state s > 0 [
     report stochastic-fsm-transition (list
     (list timed-state state-of-timed-state s (time-of-timed-state s - 1)))
   ]
 
-  ;from here on, timed states have run out, and untimed states last a single tick
-  let state ifelse-value is-timed-state? s [state-of-timed-state s] [s]
+
 
   ;incubation over: symptoms start (stage 1, still mobile)
   if state = just-exposed-infection-status [report stochastic-fsm-transition (list (list timed-state exposed-to-stage-one-infection-status tau-sym-ebo))]
 
-  if state = exposed-to-stage-one-infection-status [report stochastic-fsm-transition (list (list stage-one-to-stage-two-infection-status 1))]
+  if state = exposed-to-stage-one-infection-status [report stochastic-fsm-transition (list (list timed-state stage-one-to-stage-two-infection-status tau-incubation-ebo))]
 
-  if state = stage-one-to-stage-two-infection-status [report stochastic-fsm-transition (list (list stage-two-infection-status 1))]
+  if state = stage-one-to-stage-two-infection-status [report stochastic-fsm-transition (list (list timed-state stage-two-infection-status tau-1-to-2-ebo))]
 
   ;to go to the hospital or not to go
-  ;;this procedure needs further connection with hospital and activity modules (Be and Emil look into this)
-  if state = stage-two-infection-status [
-    report stochastic-fsm-transition (list
-      (list timed-state stage-two-to-hospitalised-infection-status tau-h-to-death p-hosp)
-      (list timed-state stage-two-to-non-hospitalised-infection-status tau-nh-to-death)
-  )]
+  ;if state = stage-two-infection-status [
+  ;  report stochastic-fsm-transition (list
+  ;    (list timed-state stage-two-to-hospitalised-infection-status tau-h-to-death-or-recovery p-hosp)
+  ;    (list timed-state stage-two-to-non-hospitalised-infection-status tau-nh-to-death)
+  ;)]
+
+if state = stage-two-infection-status [
+  report stochastic-fsm-transition (list 
+  ; TO DO check the consistency with getting treatment and bed in hospital here, it is not matching now
+    (list timed-state stage-two-to-hospitalised-infection-status tau-h-to-death-or-recovery p-hosp)
+    (list timed-state stage-two-to-non-hospitalised-infection-status tau-nh-to-death))
+]
+
+
 
   ;hospital to death (CFR) or to the rest of the recovery stay
   if state = in-hospital-infection-status [
@@ -60,11 +87,11 @@ to-report transition-ebo [s]
   )]
 
   ;to immunity
-  if state = hospitalised-to-immune-infection-status [report stochastic-fsm-transition (list (list immune-infection-status 1))]
+  if state = hospitalised-to-immune-infection-status [report stochastic-fsm-transition (list (list immune-infection-status tau-rec))]
 
   ;no hospital: death
   if state = stage-two-to-non-hospitalised-infection-status
-  [report stochastic-fsm-transition (list (list non-hospitalised-to-dead-infectious-infection-status 1))]
+  [report stochastic-fsm-transition (list (list non-hospitalised-to-dead-infectious-infection-status tau-nh-to-death))]
 
   ;death to burials (hospital and home deaths share the "dead-infectious" state)
   ;;This procedure needs to trigger a social network response to let agents connected to the deceased attend the burial after choosing the burial type
@@ -76,10 +103,10 @@ to-report transition-ebo [s]
 
   ;burials to removed (Emil added)
   if state = dead-to-safe-burial-infection-status
-  [report stochastic-fsm-transition (list (list safe-burial-to-removed-infection-status 1))]
+  [report stochastic-fsm-transition (list (list safe-burial-to-removed-infection-status tau-bur))]
 
   if state = dead-to-unsafe-burial-infection-status
-  [report stochastic-fsm-transition (list (list unsafe-burial-to-removed-infection-status 1))]
+  [report stochastic-fsm-transition (list (list unsafe-burial-to-removed-infection-status tau-bur))]
 
   error (sentence "unimplemented" s)
 end
@@ -116,16 +143,21 @@ end
 
 to-report my-networks-belief-on-SDB
 ;;simplified procedure for considering networks opinion on SDB
-;;does not consider that close relatives have more impact on choice, as do people with higher social status (could connect to need!)
-   if ( mean [epistemic-state-SDB] of my-kin-link-neighbors >= 0 ) [
-    report 1
-   ]
-   report 0
+;; TO DO does not consider that close relatives have more impact on choice, as do people with higher social status (could connect to need!)
+  let kin my-kin-link-neighbors
+
+  if not any? kin [
+    if epistemic-state-SDB >= 0 [report 1]
+    report 0
+  ]
+
+  if mean [epistemic-state-SDB] of kin >= 0 [report 1]
+  report 0
 end
 
 
 ;;;;;;;TAU VALUES;;;;;;;;;;;;
-;; All in ticks. Means and variances are in days; see the timeline above transition-ebo.
+;; Returns all in ticks. Means and variances are in days; see the timeline above transition-ebo.
 
 ;; A gamma-distributed duration, rounded to whole ticks and never shorter than one tick.
 to-report gamma-ticks [mean-days variance-days]
@@ -135,7 +167,7 @@ end
 
 ;incubation: infected but no symptoms and not contagious (WHO: mean 11.4 days, range ~2-21)
 to-report tau-incubation-ebo
-  report gamma-ticks 11 16
+  report gamma-ticks 11 10
 end
 
 ;time in stage 1 (symptomatic, still mobile): with the two single-tick steps after it,
@@ -144,25 +176,31 @@ to-report tau-sym-ebo
   report gamma-ticks 4.5 1
 end
 
+;time from stage 1 to 2
+to-report tau-1-to-2-ebo
+  report gamma-ticks 4 1
+end
+
+
 ;how long it takes for a person to die in hosp (hospitalisation to death ~4 days);
 ;the outcome (death or recovery) is decided at the end of this stay
-to-report tau-h-to-death
+to-report tau-h-to-death-or-recovery
   report gamma-ticks 4 2
 end
 
 ;stage 2 without care until death, so that onset to death is ~8 days
 to-report tau-nh-to-death
-  report gamma-ticks 2.5 1
+  report gamma-ticks 8 1
 end
 
 ;it takes very long for a patient to recover: the rest of the stay after tau-h-to-death,
 ;so hospitalisation to discharge is ~12 days
 to-report tau-rec
-    report 8 * #ticks-per-day
+  report gamma-ticks 12 1
 end
 
 
 to-report tau-bur
-  report 3 * #ticks-per-day
+  report gamma-ticks 3 1
 end
 

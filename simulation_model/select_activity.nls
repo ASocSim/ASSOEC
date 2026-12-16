@@ -238,7 +238,7 @@ set activities (list (list my-home treatment-motive))
 ]
   if money > hospital-stay-costs / household-size
   [
-     if epistemic-state-hospital < 0 [
+     if epistemic-state-hospital <= 0 [
      if my-hospital != nobody and any? [hired-workers] of my-hospital [
      set activities lput (list my-hospital treatment-motive) activities]
      ]

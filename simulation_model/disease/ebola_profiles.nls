@@ -1,9 +1,17 @@
 
 
-;OTHER DISEASE
+;OTHER DISEASES
+;these represent malaria, cholera, AIDS etc. They are not granularily modeled
+
 to-report other-disease
   report "otherwise sick"
 end
+
+to-report dead-other
+  report "deceased, other disease"
+end
+
+
 
 ;EBOLA ONLY
 
@@ -67,9 +75,6 @@ to-report dead-to-safe-burial-infection-status
   report "safe-burial"
 end
 
-to-report dead-other
-  report "deceased, other disease"
-end
 
 
 ;;REMOVED state of agents

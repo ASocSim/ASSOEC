@@ -31,11 +31,14 @@ __includes ["motives.nls"]
 ;; @side-effects acquires or releases a hospital bed, and updates beliefs
 ;; @see update-belief-based-on-current-activity
 to execute-activity-effect
-  if is-currently-allocated-a-bed-in-hospital? and not (current-motivation = treatment-motive) [
+
+  let hospital-treatment?
+    (current-motivation = treatment-motive and current-activity = my-hospital)
+
+  if is-currently-allocated-a-bed-in-hospital? and not hospital-treatment? [
     release-bed-in-hospital
   ]
-  if not is-currently-allocated-a-bed-in-hospital? and (current-motivation = treatment-motive)
-  [
+  if not is-currently-allocated-a-bed-in-hospital? and hospital-treatment? [
     try-acquire-a-bed-in-hospital
   ]
 

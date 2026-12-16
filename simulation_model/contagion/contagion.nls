@@ -15,7 +15,9 @@ end
 to spread-other
    ask people with [other-disease?] [
     if random 100 > 95 [
+      if count my-network > 0[
     ask one-of my-network [ set other-disease? true ]
+    ]
     ]
    ]
 end
