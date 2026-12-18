@@ -27,6 +27,10 @@ end
 
 ;; INFECTIOUS
 to-report exposed-to-stage-one-infection-status
+  report "incubating"
+end
+
+to-report stage-one-infection-status
   report "infected-stage-1"
 end
 
@@ -39,13 +43,14 @@ to-report stage-two-infection-status
 end
   
 to-report stage-two-to-hospitalised-infection-status
-  report "hospitalised"
+  report "hospitalised at stage 2"
 end
 
 to-report stage-two-to-non-hospitalised-infection-status
-  report "non-hospitalised"
+  report "non-hospitalised stage 2"
 end
 
+;stands for hospitalised at stage 1
 to-report in-hospital-infection-status
   report "hospitalised"
 end
@@ -58,6 +63,7 @@ to-report immune-infection-status
   report "immune"
 end
 
+;community deaths
 to-report non-hospitalised-to-dead-infectious-infection-status
   report "dead-infectious"
 end

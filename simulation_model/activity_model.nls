@@ -33,7 +33,8 @@ __includes ["motives.nls"]
 to execute-activity-effect
 
   let hospital-treatment?
-    (current-motivation = treatment-motive and current-activity = my-hospital)
+    (is-at-hospital? and current-motivation = treatment-motive)
+
 
   if is-currently-allocated-a-bed-in-hospital? and not hospital-treatment? [
     release-bed-in-hospital

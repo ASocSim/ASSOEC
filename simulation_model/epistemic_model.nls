@@ -47,6 +47,7 @@ ask radios[
 ;;the messages of radio channels are set by the government
 ;;they spread to a set of agents (one randomly chosen for now) every evening
 let speaker self
+if count people >= n-radio-listeners [
 let listener n-of n-radio-listeners people
 
 let message one-of (list
@@ -58,7 +59,7 @@ let message one-of (list
 let source one-of governments
 
 send-message speaker listener message source
-
+  ]
 ]
 end
 

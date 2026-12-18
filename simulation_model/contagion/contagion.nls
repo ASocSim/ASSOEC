@@ -96,7 +96,8 @@ to-report ebo-relative-infection-rate-of-infection-status [is]
   ;; ADD STATE HERE IF THERE ARE ISOLATION PRACTICES THAT WORK for non-hospitalised
   [report 0.5]
   
-  if is = stage-one-to-stage-two-infection-status
+  if is = stage-one-infection-status
+  or is = stage-one-to-stage-two-infection-status
   or is = stage-two-infection-status
   or is = stage-two-to-hospitalised-infection-status
   or is = stage-two-to-non-hospitalised-infection-status  
