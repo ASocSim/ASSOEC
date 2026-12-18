@@ -31,7 +31,6 @@ end
 
 
 
-;NONONONO from infected stage 1 states are timed
 to-report infection-status
   if is-timed-state? infection-state [report state-of-timed-state infection-state]
   report infection-state

@@ -65,7 +65,7 @@ end
 
 ;community deaths
 to-report non-hospitalised-to-dead-infectious-infection-status
-  report "dead-infectious"
+  report "community death"
 end
 
 to-report hospitalised-to-dead-infectious-infection-status

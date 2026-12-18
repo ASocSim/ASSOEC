@@ -54,23 +54,34 @@ to-report transition-ebo [s]
   ;no hospital: death
   if state = stage-two-to-non-hospitalised-infection-status [report stochastic-fsm-transition (list (list non-hospitalised-to-dead-infectious-infection-status tau-nh-to-death))]
 
-  ;death to burials (hospital and home deaths share the "dead-infectious" state)
-  ;;This procedure needs to trigger a social network response to let agents connected to the deceased attend the burial after choosing the burial type
-  if state = non-hospitalised-to-dead-infectious-infection-status
-  [ report stochastic-fsm-transition (list (list timed-state dead-to-unsafe-burial-infection-status tau-bur)) ]
 
-  if state = dead-to-unsafe-burial-infection-status
-  [report stochastic-fsm-transition (list (list unsafe-burial-to-removed-infection-status tau-bur))]
 
 
 if state = stage-two-to-hospitalised-infection-status [
   report stochastic-fsm-transition (list (list timed-state in-hospital-infection-status tau-h-to-death-or-recovery))]
 
 
+  ;death to burials
+  ;;This procedure needs to trigger a social network response to let agents connected to the deceased attend the burial after choosing the burial type
+  if state = non-hospitalised-to-dead-infectious-infection-status 
+    or state = hospitalised-to-dead-infectious-infection-status
+    [ report stochastic-fsm-transition (list 
+  (list timed-state dead-to-unsafe-burial-infection-status tau-bur my-networks-belief-on-SDB)
+  (list timed-state dead-to-safe-burial-infection-status tau-bur)) 
+  ]
+
+
+  if state = dead-to-unsafe-burial-infection-status
+  [report stochastic-fsm-transition (list (list unsafe-burial-to-removed-infection-status tau-bur))]
+
+if state = dead-to-safe-burial-infection-status
+  [report stochastic-fsm-transition (list (list safe-burial-to-removed-infection-status tau-bur))]
+
+
   ;hospital to death (CFR) or to the rest of the recovery stay
   if state = in-hospital-infection-status [
     report stochastic-fsm-transition (list
-    (list hospitalised-to-dead-infectious-infection-status p-mortality-in-hospital)
+    (list timed-state hospitalised-to-dead-infectious-infection-status tau-nh-to-death p-mortality-in-hospital)
     (list timed-state hospitalised-to-immune-infection-status tau-rec)
   )]
 
@@ -99,37 +110,20 @@ end
 
 ;;;;;;;TRANSITION PROBABILITIES;;;;;;;;;;;;
 
-to-report p-hosp
-  ;THIS DEPENDS ON TRUST IN HOSPITAL agent value
-  ;is the agent likely to accept treatment at the hospital based on their experiences and knowledge of biomedicine?
-  ;two way split only depending on epi state hospital
-  if epistemic-state-hospital <= 0
-  [report 1]
-  report 0 
-end
-
-
 
 ;probability of survival, using the inverse of latest case fatality rate, adjust as more accurate data comes in
 to-report p-mortality-in-hospital
   report CFR
 end
 
-to-report p-safe-burial
-;THIS DEPENDS ON TRUST IN institutions of the deceased's network
-  report my-networks-belief-on-SDB
-end
-
 to-report my-networks-belief-on-SDB
 ;;simplified procedure for considering networks opinion on SDB
 ;; TO DO does not consider that close relatives have more impact on choice, as do people with higher social status (could connect to need!)
   let kin my-kin-link-neighbors
-
   if not any? kin [
     if epistemic-state-SDB >= 0 [report 1]
     report 0
   ]
-
   if mean [epistemic-state-SDB] of kin >= 0 [report 1]
   report 0
 end
