@@ -41,23 +41,30 @@ set activities []
 ]
 
 ;;IN HOSPITAL
-;;patients stay in hospital until they die or are discharged immune; checked before the
+;;patients stay in hospital until they die or are discharged as immune; checked before the
 ;;healthy-people block so that a recovering patient does not leave for a funeral
 if infection-status = in-hospital-infection-status or infection-status = hospitalised-to-immune-infection-status [
   report (list (list my-hospital treatment-motive ))
+
+  let ret []
+    foreach activities [ activity ->
+      set ret fput activity ret
+  ]
+  report ret
+
 ]
 
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;; activities for healthy people
+;;;;;; activities for healthy people and initial stage ebola
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 if ( not is-observing-critical-symptoms?)
   [
 ;;if someone dies,  agents have a strong incentive to go to the funeral
 ;;this is driven by needs
-  if am-I-mourning? ;;and not enforce-SDB?
+  if am-I-mourning?
   [
 
     if attending_sdb? [
@@ -160,13 +167,6 @@ if ( not is-observing-critical-symptoms?)
 ]
 
 
-
-
-
-
-
-
-
   ;attend religious gathering,
   ;on sunday we can go to religious gathering if the priest is there
   if (day-of-the-week = "sunday") 
@@ -176,6 +176,42 @@ if ( not is-observing-critical-symptoms?)
   ]
 
 ]
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;activities for moderately sick people (stage 1)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+   if is-observing-initial-symptoms?
+   [
+    ;;add activity of being home (sick)
+    set activities lput (list my-home treatment-motive) activities
+
+  
+    ; if epistemic-state-hospital < 0 [
+     if my-hospital != nobody and any? [hired-workers] of my-hospital [
+     set activities lput (list my-hospital treatment-motive) activities]
+     ;]
+  
+
+  ;if epistemic-state-medicine > 0 [
+  if my-traditional-healer != nobody and any? [hired-workers] of my-traditional-healer [
+    set activities lput (list my-traditional-healer treatment-motive) activities]
+ ; ]
+  
+  ;if no strong beliefs are held towards hospitals and trad remedies, try church
+  ;if epistemic-state-hospital >= 0 and epistemic-state-medicine <= 0 [
+    if my-church != nobody and any? [hired-workers] of my-church [
+  set activities lput (list my-church treatment-motive) activities 
+  ;]
+  ]
+
+let ret []
+  foreach activities [ activity ->
+    set ret fput activity ret
+  ]
+  report ret
+]
+
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -192,7 +228,7 @@ if ( not is-observing-critical-symptoms?)
    [
     
     ;empty list from other activities except resting at home
-set activities (list (list my-home rest-motive))
+set activities (list (list my-home treatment-motive))
     ;agent with critical symptoms is forced to seek treatment
     let money [amount-of-household-capital] of my-home
   ;;cost expressed in money units, but represents travel distance and general costs to go hospital
@@ -202,7 +238,7 @@ set activities (list (list my-home rest-motive))
 ]
   if money > hospital-stay-costs / household-size
   [
-     if epistemic-state-hospital < 0 [
+     if epistemic-state-hospital <= 0 [
      if my-hospital != nobody and any? [hired-workers] of my-hospital [
      set activities lput (list my-hospital treatment-motive) activities]
      ]
@@ -219,7 +255,7 @@ set activities (list (list my-home rest-motive))
   set activities lput (list my-church treatment-motive) activities 
   ]
   ]
-] 
+]
 
   let ret []
   foreach activities [ activity ->

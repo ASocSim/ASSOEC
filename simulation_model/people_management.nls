@@ -172,6 +172,8 @@ end
 
 to update-alive-status-ebola
 
+;the decision of funeral rites happen in ebola disease model based on kin network's opinions
+
 let deceased_sdb people with [ infection-status = dead-to-safe-burial-infection-status]
 let deceased_not_sdb people with [infection-status = dead-to-unsafe-burial-infection-status]
 

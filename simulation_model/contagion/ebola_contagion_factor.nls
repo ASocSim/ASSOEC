@@ -1,9 +1,4 @@
 ;KEEPING GAMMA UPPER CUMULATIVE DISTRIBUTION, ASSUMING DAY 0 IS THE FIRST DAY OF SHOWING SYMPTOMS AS OPPOSED TO FIRST INFECTED AS IN COVID
-;;THIS MODULE NEEDS MORE INPUT
-
-to spread-by-funeral-rites
- ;placeholder for contagion at funeral rites if extra checks needed  
-end
 
 
 ;;process when agent infected and contagiousness

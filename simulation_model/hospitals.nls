@@ -15,6 +15,12 @@ to  acquire-a-bed-in-hospital
   set  #taken-hospital-beds #taken-hospital-beds + 1
   set #admissions-last-tick #admissions-last-tick + 1
   set is-currently-allocated-a-bed-in-hospital? true
+
+  ;handle people choosing to go to hospital at stage 1 and 2
+  if infection-status = stage-one-infection-status [ set-hospitalised-s1-disease-status ]
+  if infection-status = stage-two-infection-status [ set-hospitalised-s2-disease-status ]
+
+
   if #taken-hospital-beds > #beds-in-hospital [error "assertion error"]
   if #taken-hospital-beds > #max-hospital-beds-taken-at-once [set #max-hospital-beds-taken-at-once #taken-hospital-beds]
 end

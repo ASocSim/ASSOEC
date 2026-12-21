@@ -13,14 +13,24 @@ globals [
   #unsafely-buried
 ]
 
-
+;;FIRST external state change: susceptible to exposed, depending on contagion module
 to set-contaminated-disease-status
   set-infection-status timed-state just-exposed-infection-status tau-incubation-ebo
   set time-when-infected ticks
 end
 
 
-;from infected stage 1 states are timed
+;Now make these dependant on agent's choices
+to set-hospitalised-s1-disease-status
+  set-infection-status timed-state in-hospital-infection-status tau-in-hosp-s1-ebo
+end
+
+to set-hospitalised-s2-disease-status
+  set-infection-status timed-state stage-two-to-hospitalised-infection-status tau-h-to-death-or-recovery
+end
+
+
+
 to-report infection-status
   if is-timed-state? infection-state [report state-of-timed-state infection-state]
   report infection-state
@@ -84,23 +94,13 @@ end
 
  to-report is-hospitalised-infection-state? [infection]
    if is-timed-state? infection [report is-infected-infection-status? state-of-timed-state infection]
-   if infection = "hospitalised"
-  or infection = "h-to-immune"
-  or infection = hospitalised-to-dead-infectious-infection-status
+
+   ifelse infection = "hospitalised"
+    or infection = "h-to-immune"
+    or infection = "hospitalised at stage 2"
+    or infection = hospitalised-to-dead-infectious-infection-status
    [report true]
   
-  if infection = "immune"
-  or infection = "removed"
-  or infection = "non-hospitalised"
-  or infection = "infected-stage-2"
-  or infection = "infected-stage-1.5"
-  or infection = "infected-stage-1"
-  or infection = "just-contaminated"
-  or infection = "removed"
-  or infection = "dead-infectious"
-  or infection = "dead"
-  or infection = "safe-burial"
-  or infection = "unsafe-burial"
   [report false]
   
   error (sentence "not implemented for:" infection)  
@@ -109,22 +109,12 @@ end
 
 to-report is-severe-infection-state? [in]
    if is-timed-state? in [report is-infected-infection-status? state-of-timed-state in]
-  if in = "infected-stage-2"
+
+  ifelse in = "infected-stage-2"
+  or in = "hospitalised at stage 2"
+  or in = "non-hospitalised stage 2"
   or in = "hospitalised"
-  or in = "non-hospitalised"
   [report true]
-  
-if in = "healthy"
-  or in = "infected-stage-1"
-  or in = "infected-stage-1.5"
-  or in = "immune"
-    or in = "h-to-immune"
-  or in = "just-contaminated"
-  or in = "removed"
-  or in = "dead-infectious"
-  or in = "dead"
-  or in = "safe-burial"
-  or in = "unsafe-burial"
   
   [report false]
   error (sentence "not implemented for:" in)
@@ -135,22 +125,17 @@ end
 to-report is-infected-infection-status? [in]
   if is-timed-state? in [report is-infected-infection-status? state-of-timed-state in]
   
-  if in = "infected-stage-1"
+  ifelse in = "infected-stage-1"
   or in = "infected-stage-1.5"
   or in = "infected-stage-2"
   or in = "hospitalised"
-  or in = "non-hospitalised"
+  or in = "hospitalised at stage 2"
+  or in = "non-hospitalised stage 2"
   or in = "dead-infectious"
   or in = "unsafe-burial" ;Emil added
-    or in = "h-to-immune"
+  or in = "h-to-immune"
   or in = "immune"  
   [report true]
-  
-  if in = "just-contaminated"
-  or in = "susceptible"
-  or in = "safe-burial" ;Emil added
-  or in = "removed"
-  or in = "healthy"
   [report false]
   
   error (sentence "not implemented for:" in)
@@ -158,43 +143,28 @@ end
 
 
 to-report is-observing-critical-symptoms?  
-  if infection-status = "hospitalised"
-  or infection-status = "non-hospitalised"
+  ifelse infection-status = "hospitalised"
+  or infection-status = "hospitalised at stage 2"
+  or infection-status = "non-hospitalised stage 2"
   or infection-status = "infected-stage-2"
   [report true]
-  
-  if infection-status = "infected-stage-1"
-  or infection-status = "infected-stage-1.5"
-  or infection-status = "just-contaminated"
-  or infection-status = "dead-infectious"
-  or infection-status = "safe-burial" ;Emil added
-  or infection-status = "unsafe-burial" ;Emil added
-  or infection-status = "h-to-immune"
-  or infection-status = "immune"
-  or infection-status = "healthy"
   [report false]
   
   error (sentence "not implemented for:" infection-status)
 end
 
-to-report is-observing-initial-symptoms?  
-  if infection-status = "hospitalised"
-  or infection-status = "non-hospitalised"
-  or infection-status = "infected-stage-2"
-  or infection-status = "just-contaminated"
-  or infection-status = "dead-infectious"
-  or infection-status = "safe-burial" ;Emil added
-  or infection-status = "unsafe-burial" ;Emil added
-  or infection-status = "h-to-immune"
-  or infection-status = "immune"
-  or infection-status = "healthy"
-  [report false]
-  
-  if infection-status = "infected-stage-1"
+to-report is-observing-initial-symptoms?
+  ifelse infection-status = "infected-stage-1"
   or infection-status = "infected-stage-1.5" 
   [report true]
-  
+  [report false]
+
   error (sentence "not implemented for:" infection-status)
+end
+
+to-report is-observing-symptoms? 
+  ifelse is-observing-critical-symptoms? or is-observing-initial-symptoms? [report true]
+  [report false]
 end
 
 
@@ -203,26 +173,6 @@ to-report is-infected?
 end
 
 
-to-report has-internally-visible-symptoms?  
-  if infection-status = "hospitalised"
-  or infection-status = "infected-stage-2"
-  [ report true ]
-
-  if infection-status = "healthy"
-  or infection-status = "just-contaminated"
-  or infection-status = "infected-stage-1"
-  or infection-status = "infected-stage-1.5"
-  or infection-status = "non-hospitalised"
-  or infection-status = "h-to-immune"
-  or infection-status = "immune"
-  or infection-status = "dead-infectious"
-  or infection-status = "safe-burial"
-  or infection-status = "unsafe-burial"
-  or infection-status = "removed"
-  [ report false ]
-
-  error (sentence "not implemented for:" infection-status)
-end
 
 
 to update-within-agent-disease-status

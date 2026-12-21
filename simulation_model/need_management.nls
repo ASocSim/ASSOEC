@@ -201,7 +201,7 @@ to-report SUE-sleep [ad]
     ;sleep quality decreases when sick
     
      ; if is-currently-being-treated-at-hospital? and is-get-healed-to-hospital-descriptor? ad
-      report ifelse-value has-internally-visible-symptoms? [ 0.6 ] [ 0.8 ]
+      report ifelse-value is-observing-symptoms? [ 0.6 ] [ 0.8 ]
     ]
     ;sleep in daytime
     [report 0.01]
@@ -264,28 +264,27 @@ to-report SUE-health [ad]
   ;agent expects to get food from markets and stores 
   if motive = food-motive [ report 0.5 ]
 
-  ;;;;;; this can be done better by considering when one person is too sick to decide for themselves
-  ;;;;;;consider using my-networks-trust-in-hospital  !
-
   ;if agent getting treatment at home, decrease health
   if motive = treatment-motive and gp = my-home [
   ;this should depend on the agent belief
     ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
-    report -0.4
+    report 0.2
   ]
 
  if motive = treatment-motive and gp = my-traditional-healer [
         ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
-
-    report 0.2
+    report -0.2
   ]
  if motive = treatment-motive and gp = my-hospital [
         ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
 
-    report -0.5
-  ]
-  
+    report 0.5
+ ]
+ if motive = treatment-motive and gp = my-church [
+        ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
 
+    report -0.2
+  ]
 
   report 0
 end
@@ -389,8 +388,9 @@ to-report SUE-autonomy [ad]
   ;getting treatment also impacts autonomy
   ;EPISTEMIC STATE IMPCTS HERE
   if (motive = treatment-motive and gp = my-home) [report 0.2]
-  if (motive = treatment-motive and gp = my-traditional-healer) [report 0.2]
-  if (motive = treatment-motive and gp =  my-hospital) [report -0.2]
+  if (motive = treatment-motive and gp = my-traditional-healer) [report 0.4]
+  if (motive = treatment-motive and gp =  my-hospital) [report 0.1]
+  if (motive = treatment-motive and gp =  my-church) [report 0.4]
 
   report 0
 
@@ -447,7 +447,7 @@ to-report SUE-family-belonging [ad]
   if is-female? [
    if motive = treatment-motive and gp = my-home [report -0.2]
    if motive = treatment-motive and gp = my-traditional-healer [report -0.2]
-  if motive = treatment-motive and gp = my-hospital [report -0.4]
+  if motive = treatment-motive and gp = my-hospital [report 0.1]
     
     if motive = care-motive [
       if member? gp homes [ report 0.8]
@@ -501,7 +501,7 @@ to-report SUE-social-safety [ad]
   if is-female?
   [ if ( motive = food-motive and [gathering-type] of gp = "market")
     [report 0.4]
-    if ( motive = treatment-motive and member? gp hospitals) [report -0.2]
+    if ( motive = treatment-motive and member? gp hospitals) [report 0.2]
   ]
   ;religious gatherings increase social safety, as do visits
   if ( motive = spiritual-motive) [ report 0.1]
