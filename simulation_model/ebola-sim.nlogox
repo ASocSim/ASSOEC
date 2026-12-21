@@ -207,10 +207,10 @@ while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</butto
         <update>plot count people with [infection-status = hospitalised-to-dead-infectious-infection-status]</update>
       </pen>
     </plot>
-    <slider x="1416" step="0.01" y="1525" max="1" width="271" display="density-factor-civil-society" height="50" min="0" direction="Horizontal" default="0.25" variable="density-factor-civil-society"></slider>
+    <slider x="1416" step="0.01" y="1525" max="1" width="271" display="density-factor-civil-society" height="50" min="0" direction="Horizontal" default="0.12" variable="density-factor-civil-society"></slider>
     <input x="1287" multiline="false" y="1526" height="60" variable="#civil-society-gp" type="number" width="122">3.0</input>
     <input x="1285" multiline="false" y="1460" height="60" variable="#traditional-healer-gp" type="number" width="122">3.0</input>
-    <slider x="1414" step="0.01" y="1459" max="1" width="271" display="density-factor-traditional-healer" height="50" min="0" direction="Horizontal" default="0.25" variable="density-factor-traditional-healer"></slider>
+    <slider x="1414" step="0.01" y="1459" max="1" width="271" display="density-factor-traditional-healer" height="50" min="0" direction="Horizontal" default="0.09" variable="density-factor-traditional-healer"></slider>
     <monitor x="1716" precision="17" y="1527" height="60" fontSize="11" width="126" display="#@civil-soc">count people with [[gathering-type] of current-activity = "civil society"]</monitor>
     <monitor x="1716" precision="17" y="1457" height="60" fontSize="11" width="126" display="#@healer">count people with [[gathering-type] of current-activity = "traditional healer"]</monitor>
     <monitor x="1716" precision="17" y="1290" height="60" fontSize="11" width="126" display="#@cemetery">count people with [[gathering-type] of current-activity = "cemetery"]</monitor>
@@ -229,16 +229,16 @@ while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</butto
     <monitor x="1093" precision="17" y="909" height="60" fontSize="11" width="177">#school-workers</monitor>
     <monitor x="1093" precision="17" y="1050" height="60" fontSize="11" width="177">#agriculture-workers</monitor>
     <monitor x="1093" precision="17" y="834" height="60" fontSize="11" width="177">#hospital-workers</monitor>
-    <slider x="1417" step="0.01" y="840" max="1" width="271" display="density-factor-hospitals" height="50" min="0" direction="Horizontal" default="1.0" variable="density-factor-hospitals"></slider>
-    <slider x="1417" step="0.01" y="907" max="1" width="271" display="density-factor-schools" height="50" min="0" direction="Horizontal" default="0.25" variable="density-factor-schools"></slider>
-    <slider x="1417" step="0.01" y="978" max="1" width="271" display="density-factor-mines" height="50" min="0" direction="Horizontal" default="0.5" variable="density-factor-mines"></slider>
-    <slider x="1417" step="0.01" y="1045" max="1" width="271" display="density-factor-agriculture" height="50" min="0" direction="Horizontal" default="0.1" variable="density-factor-agriculture"></slider>
-    <slider x="1417" step="0.01" y="1113" max="1" width="271" display="density-factor-store" height="50" min="0" direction="Horizontal" default="0.15" variable="density-factor-store"></slider>
-    <slider x="1417" step="0.01" y="1183" max="1" width="271" display="density-factor-churches" height="50" min="0" direction="Horizontal" default="0.25" variable="density-factor-churches"></slider>
+    <slider x="1417" step="0.01" y="840" max="1" width="271" display="density-factor-hospitals" height="50" min="0" direction="Horizontal" default="0.99" variable="density-factor-hospitals"></slider>
+    <slider x="1417" step="0.01" y="907" max="1" width="271" display="density-factor-schools" height="50" min="0" direction="Horizontal" default="0.23" variable="density-factor-schools"></slider>
+    <slider x="1417" step="0.01" y="978" max="1" width="271" display="density-factor-mines" height="50" min="0" direction="Horizontal" default="0.27" variable="density-factor-mines"></slider>
+    <slider x="1417" step="0.01" y="1045" max="1" width="271" display="density-factor-agriculture" height="50" min="0" direction="Horizontal" default="0.13" variable="density-factor-agriculture"></slider>
+    <slider x="1417" step="0.01" y="1113" max="1" width="271" display="density-factor-store" height="50" min="0" direction="Horizontal" default="0.24" variable="density-factor-store"></slider>
+    <slider x="1417" step="0.01" y="1183" max="1" width="271" display="density-factor-churches" height="50" min="0" direction="Horizontal" default="0.26" variable="density-factor-churches"></slider>
     <slider x="1417" step="0.1" y="1250" max="1" width="271" display="density-factor-markets" height="50" min="0" direction="Horizontal" default="0.4" variable="density-factor-markets"></slider>
-    <slider x="1417" step="0.01" y="1397" max="1" width="271" display="density-factor-leisure" height="50" min="0" direction="Horizontal" default="0.47" variable="density-factor-leisure"></slider>
-    <slider x="1417" step="0.01" y="1325" max="1" width="271" display="density-factor-cemeteries" height="50" min="0" direction="Horizontal" default="1.0" variable="density-factor-cemeteries"></slider>
-    <slider x="1417" step="0.01" y="775" max="1" width="271" display="density-factor-homes" height="50" min="0" direction="Horizontal" default="1.0" variable="density-factor-homes"></slider>
+    <slider x="1417" step="0.01" y="1397" max="1" width="271" display="density-factor-leisure" height="50" min="0" direction="Horizontal" default="0.24" variable="density-factor-leisure"></slider>
+    <slider x="1417" step="0.01" y="1325" max="1" width="271" display="density-factor-cemeteries" height="50" min="0" direction="Horizontal" default="0.99" variable="density-factor-cemeteries"></slider>
+    <slider x="1417" step="0.01" y="775" max="1" width="271" display="density-factor-homes" height="50" min="0" direction="Horizontal" default="0.98" variable="density-factor-homes"></slider>
     <input x="1284" multiline="false" y="1322" height="60" variable="#cemeteries-gp" type="number" width="122">3.0</input>
     <input x="1284" multiline="false" y="1391" height="60" variable="#leisure-gp" type="number" width="122">3.0</input>
     <input x="1284" multiline="false" y="1251" height="60" variable="#markets-gp" type="number" width="122">3.0</input>
@@ -711,7 +711,7 @@ while [current-day <= end-day] [ go ]]]></button>
       <choice type="double" value="1.0"></choice>
       <choice type="string" value="random"></choice>
     </chooser>
-    <chooser x="1022" y="535" height="60" variable="SDB-epistemic-state" current="1" width="250" display="SDB-epistemic-state">
+    <chooser x="1022" y="535" height="60" variable="SDB-epistemic-state" current="0" width="250" display="SDB-epistemic-state">
       <choice type="double" value="-1.0"></choice>
       <choice type="double" value="0.0"></choice>
       <choice type="double" value="1.0"></choice>
@@ -764,6 +764,8 @@ Careful, the choosers on the left set all initial states for all agents</note>
       </pen>
     </plot>
     <slider x="2623" step="1" y="783" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="48.0" variable="n-radio-listeners"></slider>
+    <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="handwash-reduction"></slider>
+    <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="sanitization-reduction"></slider>
   </widgets>
   <info>## WHAT IS IT?
 

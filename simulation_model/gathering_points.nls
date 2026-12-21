@@ -50,6 +50,8 @@ gathering-points-own [
   crowd-slots-taken           ;;< display only: how many of the standing spots around this place have been handed out this tick, see `assign-crowd-positions`
   crowd-size                  ;;< display only: how many people are here this tick, counted by `assign-crowd-positions`
   crowd-radius                ;;< display only: how far this place's crowd may spread without touching its neighbour's, set by `arrange-on-grid`
+
+  fomite-risk?
 ]
 
 ;; A person's attachment to a place they may use, carrying the reasons they have
@@ -78,15 +80,6 @@ end
 
 
 
-;; Work in progress.
-;;
-;; work in progress
-;;
-;; @context work in progress
-;; @return work in progress
-;; @todo Compares a `gathering-type` string against agentset reporters, so no
-;; branch can match and every call falls through to the error. Live in the
-;; contagion path. See docs/WIP_ISSUES.md#proximity-factor.
 to-report proximity-factor
   if gathering-type = "hospital" [report density-factor-hospitals]
   if gathering-type = "school"[report density-factor-schools]

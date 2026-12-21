@@ -43,7 +43,9 @@ to-report transition-ebo [s]
   
   if state = stage-one-infection-status [
     report stochastic-fsm-transition (list (list timed-state stage-one-to-stage-two-infection-status tau-1-to-2-ebo))]
-  if state = stage-one-to-stage-two-infection-status [report stochastic-fsm-transition (list (list timed-state stage-two-infection-status tau-1-to-2-ebo))]
+
+  if state = stage-one-to-stage-two-infection-status [
+    report stochastic-fsm-transition (list (list timed-state stage-two-infection-status tau-1-to-2-ebo))]
 
   ;not to go to the hospital at stage 2
   if state = stage-two-infection-status [

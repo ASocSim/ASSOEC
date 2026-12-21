@@ -237,11 +237,10 @@ end
 
 
   
-  ask gathering-points [set hired-workers (turtle-set)]
-
-
-
-; setup-economy
+  ask gathering-points [
+    set hired-workers (turtle-set)
+    set fomite-risk? false
+]
 
   ask gathering-points with [gathering-type = 0] [error (sentence "ill defined " self)]
 end

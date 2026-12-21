@@ -4,7 +4,7 @@
 ;;process when agent infected and contagiousness
 ;;PROBABILITY OF INFECTION
 to-report ebola-contagion-factor-between [infector susceptible context]
-  ;day 0 of the profile is symptom onset (see the note at the top of this file); nobody is contagious before it
+
   let t [(ticks - time-when-symptomatic)] of infector
   
   let I-a-s ebo-average-expected-number-of-interactions ;of susceptible 
@@ -13,7 +13,8 @@ to-report ebola-contagion-factor-between [infector susceptible context]
   
   let R 5.75
   
-  let s-g infection-scale-factor ;[gender] of susceptible
+  let s-g infection-scale-factor ;[handwash] of susceptible
+
   let a-s-i ebo-relative-infection-rate-of-infection-status [infection-status] of infector
   let B-n infection-rate-of context
   
@@ -27,8 +28,10 @@ end
 
 ;;males and females equally likely to spread contagion
 to-report infection-scale-factor
+  ;handwashing procedure lowers the chance of contagion
+
   report 1
-  ;might need this for gender later
+
 end
 
 to-report ebo-average-expected-number-of-interactions
