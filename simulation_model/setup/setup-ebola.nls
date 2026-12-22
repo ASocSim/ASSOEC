@@ -31,6 +31,8 @@ to setup-ebola
   
   if clear-log-on-setup? [clear-logfile]
   if log? [print "debug mode active; this dramatically slows down computation speed"]
+
+  load-scenario
 ;   check-parameters
   set-default-shape people "person"
   if log? or static-seed?[  random-seed #random-seed ]

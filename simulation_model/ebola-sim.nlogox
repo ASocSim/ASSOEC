@@ -40,6 +40,7 @@ to go
   ;inspect-agents
   increment-time
 
+  fomite-dispel
  ; apply-active-measures
   update-metrics
 
@@ -504,14 +505,18 @@ As simplifications: each person relates to a fix set of spaces over time (same s
     <note x="608" y="21" backgroundDark="0" fontSize="16" width="232" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Simulation management</note>
     <switch x="603" y="194" height="40" on="false" variable="animate?" width="111" display="animate?"></switch>
     <switch x="874" y="390" height="40" on="false" variable="inspect-to-file?" width="117" display="inspect-to-file?"></switch>
-    <switch x="728" y="194" height="40" on="false" variable="static-seed?" width="113" display="static-seed?"></switch>
+    <switch x="728" y="194" height="40" on="true" variable="static-seed?" width="113" display="static-seed?"></switch>
     <button x="850" y="274" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="66" display="import">ask-user-for-import-file
 load-scenario-from-file</button>
     <button x="921" y="274" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="69" display="export">ask-user-for-export-file
 save-world-state</button>
     <input x="851" multiline="false" y="195" height="70" variable="#random-seed" type="number" width="139">25.0</input>
-    <chooser x="603" y="248" height="69" variable="preset-scenario" current="0" width="241" display="preset-scenario">
+    <chooser x="603" y="248" height="69" variable="preset-scenario" current="1" width="241" display="preset-scenario">
       <choice type="string" value="default-scenario"></choice>
+      <choice type="string" value="scenario-1-info-mill"></choice>
+      <choice type="string" value="scenario-2-ETC-hospitals"></choice>
+      <choice type="string" value="scenario-3-sanitisation"></choice>
+      <choice type="string" value="scenario-4-water"></choice>
     </chooser>
     <switch x="603" y="341" height="40" on="false" variable="log?" width="103" display="log?"></switch>
     <switch x="603" y="437" height="40" on="true" variable="log-setup?" width="113" display="log-setup?"></switch>
@@ -636,7 +641,7 @@ while [current-day <= end-day] [ go ]]]></button>
       </pen>
     </plot>
     <monitor x="3645" precision="17" y="28" height="60" fontSize="11" width="195">#healthy-hospital-personel</monitor>
-    <input x="3645" multiline="false" y="165" height="60" variable="#beds-in-hospital" type="number" width="195">11.0</input>
+    <input x="3645" multiline="false" y="165" height="60" variable="#beds-in-hospital" type="number" width="195">110.0</input>
     <monitor x="3645" precision="17" y="95" height="60" fontSize="11" width="195">#sick-hospital-personel</monitor>
     <monitor x="3323" precision="17" y="247" height="60" fontSize="11" width="291">#people-saved-by-hospitalisation</monitor>
     <monitor x="3323" precision="17" y="323" height="60" fontSize="11" width="291">#denied-requests-for-hospital-beds</monitor>
@@ -763,9 +768,17 @@ Careful, the choosers on the left set all initial states for all agents</note>
         <update>plot count people with [infection-status = "infected-stage-1.5" and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</update>
       </pen>
     </plot>
-    <slider x="2623" step="1" y="783" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="48.0" variable="n-radio-listeners"></slider>
-    <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="handwash-reduction"></slider>
+    <slider x="2623" step="1" y="783" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="50.0" variable="n-radio-listeners"></slider>
+    <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.43" variable="handwash-reduction"></slider>
     <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="sanitization-reduction"></slider>
+    <plot x="1024" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1550" xMin="0.0" height="175" legend="true" xMax="10.0" yMin="0.0" width="230" display="gps risk fomite">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="risk gps" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count gathering-points with [fomite-risk? = true]</update>
+      </pen>
+    </plot>
   </widgets>
   <info>## WHAT IS IT?
 

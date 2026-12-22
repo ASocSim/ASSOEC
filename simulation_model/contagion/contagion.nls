@@ -2,55 +2,27 @@ __includes [ "contagion/ebola_contagion_factor.nls"]
 
 to spread-contagion
   spread-other ;this only concerns the spread of other diseases (not ebola) and is therefore simplified
-  ;Increase transmission probability per contact with sick or deceased's environment;
-  fomite-transmission
 
-  ;person to person spread
-  spread-by-activity-proximity
+  ;transmission via contact with sick or deceased's environment;
+  spread-via-fomite-transmission
+
+  ;person to person spread (models direct contact)
+  spread-person-to-person
   
-  ; model funeral cluster events;
-  ;spread-by-funeral-rites ;(safe burials vs unsafe burials, depends on group affiliation and high-tension zones) OBVIATED WITH DENSITY FACTOR?
 end
 
 
 
-to spread-other
-   ask people with [other-disease?] [
-    if random 100 > 95 [
-      if count my-network > 0[
-    ask one-of my-network [ set other-disease? true ]
-    ]]
-   ]
-end
 
-to fomite-transmission
+
+to spread-via-fomite-transmission
   ask gathering-points with [not (self = away-gathering-point) and any? current-gatherers]
     [
       spread-by-inanimate-object current-gatherers self
     ]
 end
 
-to spread-by-inanimate-object [ts context]
-;are there current gatherers who might have contaminated the space?
-  if any? ts with [is-observing-critical-symptoms? or is-deceased?] [
-    ask context
-    [
-    set fomite-risk? true ;this can only be removed with a sanitization action
-  ]]
-
-
-  let susceptible-people ts with [is-susceptible?]
-;;process fomite transmission
-  ask context [
-  if fomite-risk? = true [
-    ask susceptible-people [
-    set-contaminated-disease-status 
-  ]]
-  ]
-  
-end
-
-to spread-by-activity-proximity
+to spread-person-to-person
   ask gathering-points with [not (self = away-gathering-point) and any? current-gatherers]
   [
     spread-within-a-set-of-people current-gatherers self
@@ -58,7 +30,25 @@ to spread-by-activity-proximity
 end
 
 
+to spread-by-inanimate-object [cg context]
+;are there current gatherers who might have contaminated the space?
+  if any? cg with [is-observing-critical-symptoms? or is-deceased?] [
+    ask context[
+      if fomite-risk? = false
+    [set fomite-risk? true] ;this can only be reversed with a sanitization action
+    ]
+    ]
+  let susceptible-people cg with [is-susceptible?]
+  ;;process fomite transmission
+  ask context [
+    if fomite-risk? = true [
+    ask susceptible-people [
+    set-contaminated-disease-status]
+  ]]
+end
+
 to spread-within-a-set-of-people [ts context]
+;abort if there is only one gatherer
   if count ts < 2 [stop]
   
   if log? and log-contamination? [
@@ -83,10 +73,6 @@ to spread-within-a-set-of-people [ts context]
   ]
 end
 
-to process-contacts-within-group-event [ts context]
-  increment-contacts-due-to-group-gathering-global-metrics ts context
-end
-
 
 
 
@@ -97,15 +83,32 @@ to apply-risk-of-contamination [infector context]
   ; show (sentence ticks contagion-risks lambda-when-contagion)
   if  random-float 1 < contagion-risks and infection-status = susceptible-infection-status
   [
+
     increment-contagion-metrics-from context self infector
     contaminate infector context
   ]
 end
 
 to-report risks-of-contamination [infector susceptible context]
+;procedure lives in contagion-factor
   report (ebola-contagion-factor-between infector susceptible context)
 end
 
+
+
+to contaminate [infector context]
+  if log? and log-contamination? [let infector-str "nobody"if infector != nobody [set infector-str [who] of infector] log-file-print (word "infection(" ticks "," who "," infector-str "," context ")")]
+  
+  if infector != nobody [
+    if any? first-infected-people with [self = infector] 
+    [set #infected-by-first-infected-people  #infected-by-first-infected-people + 1]
+
+    if [not is-contagious?] of infector [error "assertion error"]
+    ask infector [set number-of-people-I-infected number-of-people-I-infected + 1]
+  ]
+  add-to-contagion-tree infector self context
+  set-contaminated-disease-status
+end
 
 
 to-report ebo-relative-infection-rate-of-infection-status [is]
@@ -143,6 +146,33 @@ to-report ebo-relative-infection-rate-of-infection-status [is]
 end
 
 
+to-report is-contagious?
+  report not (infection-status = susceptible-infection-status) 
+  and not (infection-status = "just-contaminated") 
+  and not (infection-status = "removed") 
+  and not (infection-status = "safe-burial")
+end
+
+to-report r0
+  report #infected-by-first-infected-people / #first-infected-people
+end
+
+to export-contagion-graph-to-graphviz
+  export-to-graphviz-util [ [] -> ifelse-value (not table:has-key? contamination-network-table who) [(turtle-set)] [(turtle-set map [x -> turtle first x] table:get contamination-network-table who)]]
+end
+
+to process-contacts-within-group-event [ts context]
+  increment-contacts-due-to-group-gathering-global-metrics ts context
+end
+
+to-report infection-rate-of [context]
+;if a place has fomite-risk, report the default density factor,
+;otherwise discount with the sanitization reduction given in interface
+  ifelse [fomite-risk? = true] of context
+  [report density-factor-of context]
+  [report density-factor-of context * sanitization-reduction]
+end
+
 
 to-report density-factor-of [context]
 
@@ -154,37 +184,12 @@ to-report density-factor-of [context]
 end
 
 
-to contaminate [infector context]
-  if log? and log-contamination? [let infector-str "nobody"if infector != nobody [set infector-str [who] of infector] log-file-print (word "infection(" ticks "," who "," infector-str "," context ")")]
-  
-  if infector != nobody [
-    if any? first-infected-people with [self = infector] [set #infected-by-first-infected-people  #infected-by-first-infected-people + 1]
-    if [not is-contagious?] of infector [error "assertion error"]
-    ask infector [set number-of-people-I-infected number-of-people-I-infected + 1]
-  ]
-  add-to-contagion-tree infector self context
-  set-contaminated-disease-status
-end
-
-
-
-to-report is-contagious?
-  report not (infection-status = susceptible-infection-status) 
-  and not (infection-status = "just-contaminated") 
-  and not (infection-status = "removed") 
-  and not (infection-status = "safe-burial")
-end
-
-
-to-report r0
-  report #infected-by-first-infected-people / #first-infected-people
-end
-
-to export-contagion-graph-to-graphviz
-  export-to-graphviz-util [ [] -> ifelse-value (not table:has-key? contamination-network-table who) [(turtle-set)] [(turtle-set map [x -> turtle first x] table:get contamination-network-table who)]]
-end
-
-
-to-report infection-rate-of [context]
-  report density-factor-of context
+;non-ebola diseases
+to spread-other
+   ask people with [other-disease?] [
+    if random 100 > 95 [
+      if count my-network > 0[
+    ask one-of my-network [ set other-disease? true ]
+    ]]
+   ]
 end

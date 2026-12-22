@@ -1,1 +1,15 @@
  __includes ["contagion/contagion.nls" "gathering_points.nls" "general_environment_dynamics.nls" "activity_model.nls"  "disease/disease_model.nls" ]
+
+
+
+ to fomite-dispel
+ ;this procedure will be how we keep track of a scenario, specifically the sanitization one
+ ;the purpose is to simulate what happens if we enable some agents to sanitize their homes
+; TO DO change this to work with info mill and see who can sanitise spaces with best results
+;both socially and epidemiologically
+    let contagious-gps gathering-points with [fomite-risk? = true]
+    if count contagious-gps > 1[
+    ask n-of 1 contagious-gps [
+        set fomite-risk? false
+    ]]
+ end

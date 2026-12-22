@@ -11,7 +11,7 @@ to load-scenario
   ;the general process lies in adapting your scenario from the baseline
   load-baseline-parameter-settings
   ;optionally overwrite baseline parameter settings with scenario specific adjustments to model parameter settings
-  ;load-scenario-specifics
+  load-scenario-specifics
 end
 
 
@@ -19,23 +19,43 @@ end
 to load-scenario-specifics    
   if preset-scenario = "default-scenario" [stop]  
   
-  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;PLACEHOLDER FOR SCENARIOS IN EBOLA SIM;;;;;;;
-  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-
-;  if preset-scenario = "scenario-7-cultural-model" [
-;    load-scenario-7-cultural-model
-;    stop
-;  ]
+  if preset-scenario = "scenario-1-info-mill" [
+    load-scenario-1-info-mill
+    stop
+  ]
+  if preset-scenario = "scenario-2-ETC-hospitals" [
+    ;load-scenario-2-ETC-hospitals
+    stop
+  ]
+  if preset-scenario = "scenario-3-sanitisation" [
+    ;load-scenario-3-sanitisation
+    stop
+  ]
+  if preset-scenario = "scenario-4-water" [
+    ;load-scenario-4-water
+    stop
+  ]
   error "ERROR: scenario-specific calibration of model parameters failed"
 end
+
+
+to load-scenario-1-info-mill
+  set information-mill? true
+  set randomise-initial-epistemic-states? true
+  set n-radios 5
+  set n-radio-listeners 50
+  set government-message-priests? true
+  set government-message-radios? true
+
+end
+
 
  
 to load-baseline-parameter-settings
   ;set general simulation settings to their default states
   set static-seed? true
-  set #households 350
+ ; set #households 350
   set log? false
   set log-contamination? false
   set log-preferred-activity-decision? false
@@ -57,3 +77,4 @@ to load-population-profile-based-on-current-preset-profile
  ]
 
 end
+
