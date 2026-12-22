@@ -32,6 +32,14 @@ to-report infection-scale-factor
 
 end
 
+
+to-report ebola-contagion-factor-between-fomite [infected context]
+;TO DO check this procedure
+  let B-n infection-rate-of context ;this now accounts for sanitization actions
+  report B-n
+end
+
+
 to-report ebo-average-expected-number-of-interactions
   report 5 ;this was previously 3 for assocc, heuristically changing to 5 for now - FIX LATER
 end

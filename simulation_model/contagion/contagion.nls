@@ -13,7 +13,13 @@ end
 
 
 
-
+;call and check current gatherers presence
+to spread-person-to-person
+  ask gathering-points with [not (self = away-gathering-point) and any? current-gatherers]
+  [
+    spread-within-a-set-of-people current-gatherers self
+  ]
+end
 
 to spread-via-fomite-transmission
   ask gathering-points with [not (self = away-gathering-point) and any? current-gatherers]
@@ -22,10 +28,26 @@ to spread-via-fomite-transmission
     ]
 end
 
-to spread-person-to-person
-  ask gathering-points with [not (self = away-gathering-point) and any? current-gatherers]
-  [
-    spread-within-a-set-of-people current-gatherers self
+;call spread, log procedures
+to spread-within-a-set-of-people [ts context]
+;abort if there is only one gatherer
+  if count ts < 2 [stop]
+  
+  if log? and log-contamination? [
+    let context-str context
+    if is-gathering-point? context [ set context-str (word "gathering-point(" [who] of context "," [gathering-type] of context ")")]
+      print (sentence "contacts(" ticks "," ts ","  context-str "," [sex] of ts ")") 
+      log-file-print (word "contacts(" ticks "," ts ","  context-str "," [sex] of ts ")")
+    ]
+    let #contacts-now (count ts * ((count ts) - 1))
+    set #contacts-last-tick #contacts-last-tick + #contacts-now
+  process-contacts-within-group-event ts context
+  
+  let susceptible-people ts with [is-susceptible?]
+  let contagious-people-in-the-set  ts with [is-contagious?] 
+  ask contagious-people-in-the-set [
+    ask susceptible-people [
+      apply-risk-of-contamination myself context]
   ]
 end
 
@@ -43,39 +65,11 @@ to spread-by-inanimate-object [cg context]
   ask context [
     if fomite-risk? = true [
     ask susceptible-people [
-    set-contaminated-disease-status]
+    apply-risk-of-contamination-fomite myself context]
   ]]
 end
 
-to spread-within-a-set-of-people [ts context]
-;abort if there is only one gatherer
-  if count ts < 2 [stop]
-  
-  if log? and log-contamination? [
-    let context-str context
-    if is-gathering-point? context [ set context-str (word "gathering-point(" [who] of context "," [gathering-type] of context ")")]
-      print (sentence "contacts(" ticks "," ts ","  context-str "," [sex] of ts ")")
-      
-      log-file-print (word "contacts(" ticks "," ts ","  context-str "," [sex] of ts ")")
-    ]
-    
-    let #contacts-now (count ts * ((count ts) - 1))
-    set #contacts-last-tick #contacts-last-tick + #contacts-now
-    
- 
-  process-contacts-within-group-event ts context
-  
-  let susceptible-people ts with [is-susceptible?]
-  let contagious-people-in-the-set  ts with [is-contagious?] 
-  ask contagious-people-in-the-set [
-    ask susceptible-people [
-      apply-risk-of-contamination myself context]
-  ]
-end
-
-
-
-
+;apply contaminations
 to apply-risk-of-contamination [infector context]  
   if infector = nobody [error "assertion error"]
   let contagion-risks risks-of-contamination infector self context
@@ -83,19 +77,38 @@ to apply-risk-of-contamination [infector context]
   ; show (sentence ticks contagion-risks lambda-when-contagion)
   if  random-float 1 < contagion-risks and infection-status = susceptible-infection-status
   [
-
     increment-contagion-metrics-from context self infector
     contaminate infector context
   ]
 end
 
+to apply-risk-of-contamination-fomite [infected context]  
+  if infected = nobody [error "assertion error"]
+  let contagion-risks risks-of-contamination-fomite infected context
+  
+  ; show (sentence ticks contagion-risks lambda-when-contagion)
+  if  random-float 1 < contagion-risks and infection-status = susceptible-infection-status
+  [
+    increment-contagion-metrics-fomite context self
+    contaminate-fomite infected context
+  ]
+end
+
+
+;risk of contamination
 to-report risks-of-contamination [infector susceptible context]
 ;procedure lives in contagion-factor
   report (ebola-contagion-factor-between infector susceptible context)
 end
 
+to-report risks-of-contamination-fomite [infected context]
+;procedure lives in contagion-factor
+  report (ebola-contagion-factor-between-fomite infected context)
+end
 
 
+
+;;contaminate
 to contaminate [infector context]
   if log? and log-contamination? [let infector-str "nobody"if infector != nobody [set infector-str [who] of infector] log-file-print (word "infection(" ticks "," who "," infector-str "," context ")")]
   
@@ -110,6 +123,18 @@ to contaminate [infector context]
   set-contaminated-disease-status
 end
 
+
+to contaminate-fomite [infected context]
+  if log? and log-contamination? [let infected-str "nobody"if infected != nobody [set infected-str [who] of infected] log-file-print (word "infection(" ticks "," who "," infected-str "," context ")")]
+  
+  if infected != nobody 
+    [set #infected-via-fomite  #infected-via-fomite + 1]
+  
+  set-contaminated-disease-status
+end
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 to-report ebo-relative-infection-rate-of-infection-status [is]
 ; no chance of contagion while healthy, buried, or deceased to safe burial, no symptoms = no contagion

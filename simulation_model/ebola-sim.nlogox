@@ -82,7 +82,7 @@ if not any? people with [is-contagious?]
     <button x="10" y="224" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="101" display="1 Week Run">go
 while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</button>
     <note x="22" y="13" backgroundDark="0" fontSize="32" width="271" markdown="false" height="42" textColorDark="-1" textColorLight="-5298144" backgroundLight="0">ASSOEC</note>
-    <plot x="1973" autoPlotX="true" yMax="10.0" autoPlotY="true" y="237" xMin="0.0" height="320" legend="true" xMax="10.0" yMin="0.0" width="454" display="#people infected in">
+    <plot x="1973" autoPlotX="true" yMax="10.0" autoPlotY="true" y="237" xMin="0.0" height="320" legend="true" xMax="10.0" yMin="0.0" width="454" display="#person to person infected in">
       <setup></setup>
       <update></update>
       <pen interval="1.0" mode="0" display="hospitals" color="-16777216" legend="true">
@@ -253,51 +253,6 @@ while [day-of-the-week != "monday" or slice-of-the-day != "morning"] [go]</butto
 Relative proximity between individuals within an activity type (impacts contamination risks).</note>
     <note x="1091" y="682" backgroundDark="0" fontSize="10" width="303" markdown="false" height="124" textColorDark="-1" textColorLight="-5825686" backgroundLight="0">Proxemics is represented as "meeting spaces" people can move into and be infected or spread infection.
 As simplifications: each person relates to a fix set of spaces over time (same school, bus, bar) and gets in contact with everyone sharing this space; no contamination due to left germs.</note>
-    <note x="1897" y="603" backgroundDark="0" fontSize="16" width="232" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Activities</note>
-    <plot x="1891" autoPlotX="true" yMax="10.0" autoPlotY="true" y="671" xMin="0.0" height="412" legend="true" xMax="10.0" yMin="0.0" width="629" display="Activities">
-      <setup></setup>
-      <update></update>
-      <pen interval="1.0" mode="1" display="@Work" color="-14070903" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-at-work?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="@Home" color="-14439633" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-at-home?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="Treated at hospital" color="-6459832" legend="true">
-        <setup></setup>
-        <update>plot count people with [current-motivation = treatment-motive]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="getting food" color="-7500403" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-getting-food?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="attend religious gathering" color="-13403783" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-at-church?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="care for sick at hospital" color="-2674135" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-caring-for-the-sick-at-hospital?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="funeral rite" color="-1184463" legend="true">
-        <setup></setup>
-        <update>plot count people with [current-motivation = funeral-motive]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="social" color="-7858858" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-visiting?]</update>
-      </pen>
-      <pen interval="1.0" mode="0" display="leisure" color="-4757638" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-at-leisure-point?]</update>
-      </pen>
-      <pen interval="1.0" mode="1" display="care at home" color="-955883" legend="true">
-        <setup></setup>
-        <update>plot count people with [is-caring-for-the-sick-at-home?]</update>
-      </pen>
-    </plot>
     <note x="12" y="497" backgroundDark="0" fontSize="16" width="232" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Needs</note>
     <plot x="11" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="553" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="506" xAxis="time" display="Average need satisfaction">
       <setup></setup>
@@ -533,31 +488,6 @@ save-world-state</button>
     <button x="10" y="409" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="101" display="3 Months Run"><![CDATA[let starting-day current-day
 let end-day starting-day + 84
 while [current-day <= end-day] [ go ]]]></button>
-    <plot x="2174" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1232" xMin="0.0" height="278" legend="true" xMax="10.0" yMin="0.0" width="397" display="Households budget">
-      <setup></setup>
-      <update></update>
-      <pen interval="1.0" mode="0" display="family homes" color="-16449023" legend="true">
-        <setup></setup>
-        <update>plot mean [my-current-income] of people with [member? my-home family-homes]
-;plot mean [amount-of-household-capital] of family-homes</update>
-      </pen>
-      <pen interval="1.0" mode="0" display="displaced people" color="-5298144" legend="true">
-        <setup></setup>
-        <update>plot mean [my-current-income] of people with [member? my-home displaced-male-homes]</update>
-      </pen>
-    </plot>
-    <slider x="1934" step="0.5" y="1234" max="5" width="216" display="workers-wages" height="50" min="0" direction="Horizontal" default="2.0" variable="workers-wages"></slider>
-    <slider x="1934" step="1" y="1344" max="5" width="216" display="days-of-rations-bought" height="50" min="0" direction="Horizontal" default="1.0" variable="days-of-rations-bought"></slider>
-    <slider x="1934" step="0.1" y="1290" max="5" width="216" display="price-of-rations" height="50" min="0.5" direction="Horizontal" default="1.0" variable="price-of-rations"></slider>
-    <slider x="1903" step="1" y="1413" max="10" width="250" display="cost-of-funeral" height="50" min="0" direction="Horizontal" default="9.0" variable="cost-of-funeral"></slider>
-    <slider x="1902" step="1" y="1477" max="10" width="250" display="cost-of-leisure" height="50" min="0" direction="Horizontal" default="3.0" variable="cost-of-leisure"></slider>
-    <slider x="1903" step="1" y="1537" max="10" width="250" display="hospital-stay-costs" height="50" min="0" direction="Horizontal" default="6.0" variable="hospital-stay-costs"></slider>
-    <note x="2624" y="606" backgroundDark="0" fontSize="16" width="208" markdown="false" height="38" textColorDark="-1" textColorLight="-13210332" backgroundLight="0">Information Mill</note>
-    <switch x="2864" y="603" height="40" on="true" variable="information-mill?" width="129" display="information-mill?"></switch>
-    <switch x="2623" y="672" height="40" on="true" variable="government-message-priests?" width="201" display="government-message-priests?"></switch>
-    <slider x="2623" step="1" y="723" max="10" width="250" display="n-radios" height="50" min="1" direction="Horizontal" default="5.0" variable="n-radios"></slider>
-    <switch x="2623" y="844" height="40" on="true" variable="government-message-radios?" width="198" display="government-message-radios?"></switch>
-    <note x="1932" y="1173" backgroundDark="0" fontSize="16" width="216" markdown="false" height="58" textColorDark="-1" textColorLight="-955883" backgroundLight="0">Economic Model (DEPRECATED)</note>
     <plot x="5" autoPlotX="true" yMax="-0.5" autoPlotY="true" yAxis="need satisfaction" y="1423" xMin="0.0" height="390" legend="true" xMax="1.0" yMin="-0.5" width="506" xAxis="time" display="average need satisfaction difference">
       <setup></setup>
       <update></update>
@@ -616,7 +546,6 @@ while [current-day <= end-day] [ go ]]]></button>
         <update>plot ( mean [autonomy-satisfaction-level] of people with [is-female?]) - (mean [autonomy-satisfaction-level] of people with [is-male?])</update>
       </pen>
     </plot>
-    <note x="2626" y="939" backgroundDark="0" fontSize="16" width="250" markdown="false" height="58" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Need decay multiplier (per tick)</note>
     <slider x="2626" step="0.01" y="1497" max="1" width="250" display="social-status-decay" height="50" min="0" direction="Horizontal" default="0.8" variable="social-status-decay"></slider>
     <slider x="2626" step="0.01" y="1445" max="1" width="250" display="providing-decay" height="50" min="0" direction="Horizontal" default="0.8" variable="providing-decay"></slider>
     <slider x="2626" step="0.01" y="1393" max="1" width="250" display="autonomy-decay" height="50" min="0" direction="Horizontal" default="0.9" variable="autonomy-decay"></slider>
@@ -748,7 +677,130 @@ SDB epistemic state goes from
 -1 when agent does not accept SDB to +1
 
 Careful, the choosers on the left set all initial states for all agents</note>
-    <plot x="3108" autoPlotX="true" yMax="10.0" autoPlotY="true" y="563" xMin="0.0" height="274" legend="true" xMax="10.0" yMin="0.0" width="447" display="People seeking treatment STAGE 1.5 NARROWLY">
+    <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.43" variable="handwash-reduction"></slider>
+    <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="sanitization-reduction"></slider>
+    <plot x="1024" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1550" xMin="0.0" height="175" legend="true" xMax="10.0" yMin="0.0" width="230" display="gps risk fomite">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="risk gps" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot count gathering-points with [fomite-risk? = true]</update>
+      </pen>
+    </plot>
+    <plot x="1895" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1135" xMin="0.0" height="412" legend="true" xMax="10.0" yMin="0.0" width="629" display="Activities">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="1" display="@Work" color="-14070903" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-at-work?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="@Home" color="-14439633" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-at-home?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="Treated at hospital" color="-6459832" legend="true">
+        <setup></setup>
+        <update>plot count people with [current-motivation = treatment-motive]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="getting food" color="-7500403" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-getting-food?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="attend religious gathering" color="-13403783" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-at-church?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="care for sick at hospital" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-caring-for-the-sick-at-hospital?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="funeral rite" color="-1184463" legend="true">
+        <setup></setup>
+        <update>plot count people with [current-motivation = funeral-motive]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="social" color="-7858858" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-visiting?]</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="leisure" color="-4757638" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-at-leisure-point?]</update>
+      </pen>
+      <pen interval="1.0" mode="1" display="care at home" color="-955883" legend="true">
+        <setup></setup>
+        <update>plot count people with [is-caring-for-the-sick-at-home?]</update>
+      </pen>
+    </plot>
+    <note x="1936" y="1637" backgroundDark="0" fontSize="16" width="216" markdown="false" height="58" textColorDark="-1" textColorLight="-955883" backgroundLight="0">Economic Model (DEPRECATED)</note>
+    <slider x="1907" step="1" y="2001" max="10" width="250" display="hospital-stay-costs" height="50" min="0" direction="Horizontal" default="6.0" variable="hospital-stay-costs"></slider>
+    <slider x="1906" step="1" y="1941" max="10" width="250" display="cost-of-leisure" height="50" min="0" direction="Horizontal" default="3.0" variable="cost-of-leisure"></slider>
+    <slider x="1907" step="1" y="1877" max="10" width="250" display="cost-of-funeral" height="50" min="0" direction="Horizontal" default="9.0" variable="cost-of-funeral"></slider>
+    <slider x="1938" step="0.1" y="1754" max="5" width="216" display="price-of-rations" height="50" min="0.5" direction="Horizontal" default="1.0" variable="price-of-rations"></slider>
+    <slider x="1938" step="1" y="1808" max="5" width="216" display="days-of-rations-bought" height="50" min="0" direction="Horizontal" default="1.0" variable="days-of-rations-bought"></slider>
+    <slider x="1938" step="0.5" y="1698" max="5" width="216" display="workers-wages" height="50" min="0" direction="Horizontal" default="2.0" variable="workers-wages"></slider>
+    <plot x="2178" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1696" xMin="0.0" height="278" legend="true" xMax="10.0" yMin="0.0" width="397" display="Households budget">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="family homes" color="-16449023" legend="true">
+        <setup></setup>
+        <update>plot mean [my-current-income] of people with [member? my-home family-homes]
+;plot mean [amount-of-household-capital] of family-homes</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="displaced people" color="-5298144" legend="true">
+        <setup></setup>
+        <update>plot mean [my-current-income] of people with [member? my-home displaced-male-homes]</update>
+      </pen>
+    </plot>
+    <note x="1898" y="1073" backgroundDark="0" fontSize="16" width="232" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Activities</note>
+    <plot x="1976" autoPlotX="true" yMax="10.0" autoPlotY="true" y="571" xMin="0.0" height="320" legend="true" xMax="10.0" yMin="0.0" width="454" display="#fomite transmission infected in">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="hospitals" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-hospitals-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="mines" color="-7500403" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-mines-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="homes" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-homes-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="markets" color="-955883" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-markets-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="stores" color="-6459832" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-stores-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="schools" color="-1184463" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-schools-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="churches" color="-10899396" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-churches-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="leisure" color="-11221820" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-leisure-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="trad. healer" color="-13791810" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-traditional-healer-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="civil society" color="-8630108" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-civil-society-fomite</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="cemeteries" color="-2064490" legend="true">
+        <setup></setup>
+        <update>plot #people-infected-in-cemeteries-fomite</update>
+      </pen>
+    </plot>
+    <plot x="2857" autoPlotX="true" yMax="10.0" autoPlotY="true" y="568" xMin="0.0" height="274" legend="true" xMax="10.0" yMin="0.0" width="447" display="People seeking treatment STAGE 1.5 NARROWLY">
       <setup></setup>
       <update></update>
       <pen interval="1.0" mode="0" display="hospital" color="-13403783" legend="true">
@@ -768,17 +820,13 @@ Careful, the choosers on the left set all initial states for all agents</note>
         <update>plot count people with [infection-status = "infected-stage-1.5" and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</update>
       </pen>
     </plot>
-    <slider x="2623" step="1" y="783" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="50.0" variable="n-radio-listeners"></slider>
-    <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.43" variable="handwash-reduction"></slider>
-    <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="sanitization-reduction"></slider>
-    <plot x="1024" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1550" xMin="0.0" height="175" legend="true" xMax="10.0" yMin="0.0" width="230" display="gps risk fomite">
-      <setup></setup>
-      <update></update>
-      <pen interval="1.0" mode="0" display="risk gps" color="-16777216" legend="true">
-        <setup></setup>
-        <update>plot count gathering-points with [fomite-risk? = true]</update>
-      </pen>
-    </plot>
+    <note x="3426" y="575" backgroundDark="0" fontSize="16" width="208" markdown="false" height="38" textColorDark="-1" textColorLight="-13210332" backgroundLight="0">Information Mill</note>
+    <switch x="3415" y="654" height="40" on="true" variable="government-message-priests?" width="201" display="government-message-priests?"></switch>
+    <slider x="3415" step="1" y="705" max="10" width="250" display="n-radios" height="50" min="1" direction="Horizontal" default="5.0" variable="n-radios"></slider>
+    <switch x="3415" y="826" height="40" on="true" variable="government-message-radios?" width="198" display="government-message-radios?"></switch>
+    <slider x="3415" step="1" y="765" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="50.0" variable="n-radio-listeners"></slider>
+    <switch x="3656" y="585" height="40" on="true" variable="information-mill?" width="129" display="information-mill?"></switch>
+    <note x="2624" y="920" backgroundDark="0" fontSize="16" width="250" markdown="false" height="58" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Need decay multiplier (per tick)</note>
   </widgets>
   <info>## WHAT IS IT?
 
