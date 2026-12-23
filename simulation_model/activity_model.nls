@@ -32,9 +32,9 @@ __includes ["motives.nls"]
 ;; @see update-belief-based-on-current-activity
 to execute-activity-effect
 
+;hospital bed acquisitions
   let hospital-treatment?
     (is-at-hospital? and current-motivation = treatment-motive)
-
 
   if is-currently-allocated-a-bed-in-hospital? and not hospital-treatment? [
     release-bed-in-hospital
@@ -42,7 +42,6 @@ to execute-activity-effect
   if not is-currently-allocated-a-bed-in-hospital? and hospital-treatment? [
     try-acquire-a-bed-in-hospital
   ]
-
   if ( not is-activity-successful? )
   [stop]
 
@@ -50,8 +49,15 @@ to execute-activity-effect
   if current-motivation = funeral-motive or current-motivation = SDB-motive
   [set am-I-mourning? false]
   
+  update-handwash-status
+;TO DO consider for removal
   update-belief-based-on-current-activity
 
+end
+
+to update-handwash-status
+  if current-motivation = food-motive [
+  set washed-hands? true]
 end
 
 to update-resources-based-on-current-activity [c-a]
@@ -143,7 +149,8 @@ end
 ;; @see location-of
 ;; @see motive-of
 to-report activity-descriptor [a-gathering-point a-motive]
-  if not is-gathering-point? a-gathering-point [error (sentence a-gathering-point "should be a gathering point")]
+  if not is-gathering-point? a-gathering-point 
+  [error (sentence a-gathering-point "should be a gathering point")]
 
   report (list a-gathering-point a-motive)
 end

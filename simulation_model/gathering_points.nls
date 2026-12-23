@@ -28,6 +28,7 @@ globals [
    leisure-points              
    traditional-healers
    civil-societies
+   water-points
 
    family-homes
    displaced-male-homes
@@ -52,6 +53,7 @@ gathering-points-own [
   crowd-radius                ;;< display only: how far this place's crowd may spread without touching its neighbour's, set by `arrange-on-grid`
 
   fomite-risk?
+  reservoir                   ;;for water access points
 ]
 
 ;; A person's attachment to a place they may use, carrying the reasons they have
@@ -68,16 +70,6 @@ gathering-links-own [
 
 
 
-;keep enough cash to pay people for 2 ticks
-;; How much cash this place should keep on hand: two ticks of wages for its staff.
-;;
-;; @context gathering-point
-;; @return an amount of capital
-;; @unit currency units
-to-report max-amount-of-capital-to-retain
-  report count hired-workers * workers-wages * 2
-end
-
 
 
 to-report proximity-factor
@@ -93,6 +85,7 @@ to-report proximity-factor
   if gathering-type = "leisure" [report density-factor-leisure]
   if gathering-type = "traditional healer" [report density-factor-traditional-healer]
   if gathering-type = "civil society" [report density-factor-civil-society]
+  if gathering-type = "water point" [report density-factor-water-point]
 
   error (word gathering-type " not defined")
 end
@@ -211,29 +204,6 @@ to-report people-at-markets
   report people with [[is-market?] of current-activity]
 end
 
-;might be to be revised later, if the number of people expected to show up at the gathering point lowers
-;; How many other people this place is expected to draw, used when judging exposure.
-;;
-;; Hospitals report a fresh random guess each time. Every other place reports the
-;; number of people linked to it, computed once and then memoised in
-;; `cached-number-of-participants`.
-;;
-;; @context gathering-point
-;; @return a count of people
-;; @note The estimate counts everyone attached to the place, not everyone expected
-;; to turn up on this tick.
-to-report expected-number-of-other-participants
-  if cached-number-of-participants > 0 [report cached-number-of-participants]
-  if is-hospital? [report random 5 + 2]
-  
-  set cached-number-of-participants count in-gathering-link-neighbors
-  report cached-number-of-participants
-end
-
-
-
-
-
 
 ;; Everyone attached to this place, whether or not they are here now.
 ;;
@@ -263,8 +233,6 @@ to-report current-gatherers
 end
 
 
-
-
 ;; Every home nobody lives in.
 ;;
 ;; @return agentset of gathering points
@@ -279,24 +247,12 @@ to-report houses-hosting-males
   report homes with [any? gatherers with [sex = "male"]]
 end
 
-to-report males-in-all-male-homes
-  report people with [member? my-home displaced-male-homes]
-end
-
-
-
-
-
 
 ;;;;;;;;WORKERS
-
-
 
 ;; How many people are employed at a store.
 ;;
 ;; @return a count of people
-;; @note Counts `workers`, which is gated on `age`. Nothing assigns `age` in the
-;; Ebola build, so every reporter in this group currently returns 0.
 to-report #store-workers
   report count workers with [[gathering-type] of my-work = "store"]
 end
@@ -304,7 +260,6 @@ end
 ;; How many people are employed at a market.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #market-workers
   report count workers with [[gathering-type] of my-work = "market"]
 end
@@ -312,19 +267,15 @@ end
 ;; How many people are employed at a church.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #church-workers
   report count workers with [[gathering-type] of my-work = "church"]
 end
 
 
 
-
-
 ;; How many people are employed at a hospital.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #hospital-workers
   report count workers with [[gathering-type] of my-work = "hospital"]
 end
@@ -332,7 +283,6 @@ end
 ;; How many people are employed at a mine.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #mine-workers
   report count workers with [[gathering-type] of my-work = "workplace-mine"]
 end
@@ -340,7 +290,6 @@ end
 ;; How many people are employed at an agricultural workplace.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #agriculture-workers
   report count workers with [[gathering-type] of my-work = "workplace-agriculture"]
 end
@@ -348,7 +297,6 @@ end
 ;; How many people are employed at a school.
 ;;
 ;; @return a count of people
-;; @see #store-workers
 to-report #school-workers
   report count workers with [[gathering-type] of my-work = "school"]
 end

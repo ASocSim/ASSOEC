@@ -405,7 +405,7 @@ end
 to-report districted-gathering-types
   report ["home" "workplace-mine" "workplace-agriculture" "store" "market"
           "leisure" "school" "church" "civil society" "hospital"
-          "traditional healer" "cemetery"]
+          "traditional healer" "cemetery" "water point"]
 end
 
 ;; Tint one district, write its name on it, and fill it with its places.

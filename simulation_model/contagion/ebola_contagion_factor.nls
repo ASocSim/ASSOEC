@@ -10,10 +10,9 @@ to-report ebola-contagion-factor-between [infector susceptible context]
   
 
   let I-a-s ebo-average-expected-number-of-interactions ;of susceptible 
-  let HW handwash-reduction ;strength of contagion reduction attributed to handwash
+  let HW handwash-scale-factor susceptible ;strength of contagion reduction attributed to handwash
   
   let R 5.75
-  ;let s-g infection-scale-factor ;[handwash] of susceptible
 
   let a-s-i ebo-relative-infection-rate-of-infection-status [infection-status] of infector
   let B-n infection-rate-of context ;this now accounts for sanitization actions
@@ -25,9 +24,11 @@ to-report ebola-contagion-factor-between [infector susceptible context]
 end 
 
 ;;males and females equally likely to spread contagion
-to-report infection-scale-factor
+to-report handwash-scale-factor [susceptible]
   ;handwashing procedure lowers the chance of contagion
-
+  if ([washed-hands?] of susceptible = true)[
+    report handwash-reduction
+  ]
   report 1
 
 end

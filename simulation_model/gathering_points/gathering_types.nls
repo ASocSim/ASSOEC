@@ -21,6 +21,13 @@ to-report hospital-gathering-type
   report gathering-points with [gathering-type = "hospital"]
 end
 
+;; Every water-point.
+;;
+;; @return agentset of gathering points with `gathering-type` "water-point"
+to-report water-point-gathering-type
+  report gathering-points with [gathering-type = "water point"]
+end
+
 ;; Every home.
 ;;
 ;; Homes are created one per household by `create-household`, so this is also the

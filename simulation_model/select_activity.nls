@@ -85,6 +85,10 @@ if ( not is-observing-critical-symptoms?)
   report ret
     ]
 
+;get water
+   if ( slice-of-the-day = "morning" or slice-of-the-day = "afternoon" )
+  ;TO DO insert water point capacity check
+      [ set activities lput (activity-descriptor my-water-point water-motive) activities ]
 
 
   ;get food

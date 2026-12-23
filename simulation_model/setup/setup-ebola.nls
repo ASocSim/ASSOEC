@@ -142,7 +142,14 @@ end
    set leisure-points (turtle-set)
    set traditional-healers (turtle-set)
    set civil-societies (turtle-set)
+   set water-points (turtle-set)
 
+
+  create-gathering-points #water-point-gp
+  [
+    set water-points (turtle-set water-points self)
+    set gathering-type "water point" set shape "triangle" set color sky
+]
 
 
  create-gathering-points #hospital-gp 
@@ -150,7 +157,6 @@ end
     set vacancies 2
     set hospitals (turtle-set  hospitals self)
     set hired-workers (turtle-set)
-    
     set gathering-type "hospital" set shape "circle" set color lime set size 2
   ]
   
@@ -398,6 +404,7 @@ to setup-person [current-home l-sex displacement-status]
     set am-I-mourning? false
     set other-disease? false
     set my-cemetery nobody
+    set washed-hands? false
 
     ;epistemic states A,B and C
 
@@ -497,6 +504,11 @@ to setup-relation-to-gathering-points
     set features (list "get treatment" "care for the sick" "work")
   ]
 
+    create-gathering-link-to one-of water-points
+  [
+    set features (list "get water")
+  ]
+
   ;;so do leisure venues, traditional healers and civil society organisations, so
   ;;they are wired up here rather than once per sex. Each is guarded: the count of
   ;;each is an interface setting and may legitimately be 0, and
@@ -513,7 +525,7 @@ to setup-relation-to-gathering-points
   [
     create-gathering-link-to one-of traditional-healers
     [
-      set features (list "we havent modeled this yet")
+      set features (list "TO DO we havent modeled this yet")
     ]
   ]
 
@@ -521,7 +533,7 @@ to setup-relation-to-gathering-points
   [
     create-gathering-link-to one-of civil-societies
     [
-      set features (list "we havent modeled this yet")
+      set features (list "TO DO we havent modeled this yet")
     ]
   ]
 

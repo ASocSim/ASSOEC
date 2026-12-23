@@ -32,6 +32,10 @@ to-report food-motive
  report "get food"
 end
 
+to-report water-motive
+  report "get water"
+end
+
 to-report treatment-motive
   report "get treatment"
 end

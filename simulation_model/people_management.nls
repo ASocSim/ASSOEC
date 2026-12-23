@@ -29,6 +29,7 @@ people-own [
 
 ;; @group Intervention model
   is-currently-allocated-a-bed-in-hospital? ;;< true while this person occupies one of the hospital's beds
+  washed-hands?
   
 ;; @group Decision-making model
   current-activity            ;;< the gathering point this person is at on this tick
@@ -221,24 +222,6 @@ end
 
 
 
-;; True when this person has a gathering link that lists work among its features.
-;;
-;; @context person
-;; @return true if any outgoing gathering link offers `work-motive`
-to-report has-a-work?
-  report any? my-gathering-links with  [member? work-motive features]
- end
-
-;; Everyone with no home.
-;;
-;; @return agentset of people with no outgoing gathering link to a home
-to-report homeless-people
-  report people with [not any? out-link-neighbors with [gathering-type = "home"]]
-end
-
-
-
-
 ;; True when this person is female.
 ;;
 ;; @context person
@@ -329,6 +312,10 @@ to-report my-store
   report my-gathering-point-of-type "store"
 end
 
+to-report my-water-point
+  report my-gathering-point-of-type "water point"
+end
+
 ;; The leisure venue this person is attached to.
 ;;
 ;; @context person
@@ -376,7 +363,7 @@ to-report my-workplace
 end
 
 ;; The kind of place this person works at.
-;;
+;;unused
 ;; @context person
 ;; @return the `gathering-type` string of `my-work`
 to-report my-workplace-type

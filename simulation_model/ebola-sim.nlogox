@@ -678,7 +678,7 @@ SDB epistemic state goes from
 
 Careful, the choosers on the left set all initial states for all agents</note>
     <slider x="1007" step="0.01" y="1359" max="0.9" width="250" display="handwash-reduction" height="50" min="0.01" direction="Horizontal" default="0.43" variable="handwash-reduction"></slider>
-    <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.2" variable="sanitization-reduction"></slider>
+    <slider x="1004" step="0.01" y="1425" max="0.9" width="250" display="sanitization-reduction" height="50" min="0.01" direction="Horizontal" default="0.78" variable="sanitization-reduction"></slider>
     <plot x="1024" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1550" xMin="0.0" height="175" legend="true" xMax="10.0" yMin="0.0" width="230" display="gps risk fomite">
       <setup></setup>
       <update></update>
@@ -827,6 +827,9 @@ Careful, the choosers on the left set all initial states for all agents</note>
     <slider x="3415" step="1" y="765" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="50.0" variable="n-radio-listeners"></slider>
     <switch x="3656" y="585" height="40" on="true" variable="information-mill?" width="129" display="information-mill?"></switch>
     <note x="2624" y="920" backgroundDark="0" fontSize="16" width="250" markdown="false" height="58" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Need decay multiplier (per tick)</note>
+    <slider x="3187" step="1" y="1166" max="100" width="250" display="n-water-points" height="50" min="0" direction="Horizontal" default="1.0" variable="n-water-points"></slider>
+    <slider x="1417" step="0.01" y="1585" max="1" width="271" display="density-factor-water-point" height="50" min="0" direction="Horizontal" default="0.0" variable="density-factor-water-point"></slider>
+    <input x="1288" multiline="false" y="1592" height="60" variable="#water-point-gp" type="number" width="122">1.0</input>
   </widgets>
   <info>## WHAT IS IT?
 
