@@ -149,6 +149,7 @@ end
   [
     set water-points (turtle-set water-points self)
     set gathering-type "water point" set shape "triangle" set color sky
+    set water-point-capacity-today water-point-capacity
 ]
 
 
@@ -417,33 +418,21 @@ to setup-person [current-home l-sex displacement-status]
     ;;money handling
     set my-current-income 0
     set my-expected-income workers-wages          ;;< income this person expects from working, used by `SUE-financial-survival`
-
     set current-activity current-home
     set my-home current-home
-    
     if(sex = "female")
     [
       set my-work current-home
     ]
-
-
-
     create-gathering-link-to current-home [set features (list "rest" "visits" "work" "care for the sick" "get treatment" "family belonging" "group belonging")]
-    
-
     set is-currently-allocated-a-bed-in-hospital? false
-
-
     set color default-color
     set size 0.5
     set infection-state susceptible-infection-status
 
-
-      set is-activity-successful? true
-
+  ;TO DO remove or use 
     set what-my-network-did-week-day []
     set what-my-network-did-weekend []
-    
     set  events-to-process (list)
   ]
 end

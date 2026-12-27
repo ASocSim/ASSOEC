@@ -41,8 +41,14 @@ to execute-activity-effect
   if not is-currently-allocated-a-bed-in-hospital? and hospital-treatment? [
     try-acquire-a-bed-in-hospital
   ]
-  if ( not is-activity-successful? )
-  [stop]
+
+  if current-motivation = water-motive and [gathering-type] of current-activity = "water point" [
+    if [water-point-capacity-today] of current-activity <= 0 [
+    ;increase counter of people needing water
+    set #people-who-could-not-get-water #people-who-could-not-get-water + 1
+    stop
+    ]
+  ]
 
   ;make mourning process end after funeral is held
   if current-motivation = funeral-motive or current-motivation = SDB-motive
@@ -86,8 +92,13 @@ to update-resources-based-on-current-activity [c-a]
         ask my-home
       [set available-water-rations available-water-rations + provviste]
            ]
+  ask loc [
+    if [gathering-type] of loc = "water point" [ ;is-water-point?
+  if water-point-capacity-today > 1
+  [set water-point-capacity-today water-point-capacity-today - 1]
  ]
-
+]
+ ]
 
 ;   if (motive = work-motive and [gathering-type] of loc = [gathering-type] of my-work)
 ;   [

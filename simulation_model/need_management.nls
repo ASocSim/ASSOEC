@@ -74,7 +74,6 @@ to update-needs-for-playing [current-activity-descriptor]
 
   decay-satisfaction-level-ebo
 
-  if not is-activity-successful? [stop]
     
   set sleep-satisfaction-level clamp 0 1 (sleep-satisfaction-level + SDE-sleep current-activity-descriptor)
   set health-satisfaction-level clamp 0 1 (health-satisfaction-level + SDE-health current-activity-descriptor)

@@ -19,6 +19,7 @@
         set available-water-rations available-water-rations - min (list (count gatherers) available-water-rations)
       ]
     ]
+    ask water-points [set water-point-capacity-today water-point-capacity]
     
     increment-day-of-the-week
   ]

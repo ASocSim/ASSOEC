@@ -41,7 +41,7 @@ breed [gathering-points gathering-point]
 gathering-points-own [
   gathering-type              ;;< which kind of place this is, as a string; see gathering_points/gathering_types.nls
   available-food-rations      ;;< rations of food held here, in person-days; mostly relevant for homes
-  available-water-rations
+  available-water-rations     ;;for households only
 
   amount-of-household-capital           ;;< money the place holds, in currency units
   
@@ -54,7 +54,7 @@ gathering-points-own [
   crowd-radius                ;;< display only: how far this place's crowd may spread without touching its neighbour's, set by `arrange-on-grid`
 
   fomite-risk?
-  reservoir                   ;;for water access points
+  water-point-capacity-today      ;;daily capacity for water access points
 ]
 
 ;; A person's attachment to a place they may use, carrying the reasons they have
