@@ -15,6 +15,9 @@
       if available-food-rations > 0 [
         set available-food-rations available-food-rations - min (list (count gatherers) available-food-rations)
       ]
+      if available-water-rations > 0 [
+        set available-water-rations available-water-rations - min (list (count gatherers) available-water-rations)
+      ]
     ]
     
     increment-day-of-the-week

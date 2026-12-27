@@ -278,6 +278,9 @@ to create-all-households
     ;starting houshold capital is 2x workers wage
     set available-food-rations
       count gatherers * (random days-of-rations-bought + days-of-rations-bought)
+    ;we use the same variable to set the initial water capacity (1)
+    set available-water-rations
+      count gatherers * (random days-of-rations-bought + days-of-rations-bought)
       ;capped at 5
     set amount-of-household-capital max (list -5 (min (list 5 (count gatherers * workers-wages * 2))))
   ]

@@ -56,14 +56,37 @@ to execute-activity-effect
 end
 
 to update-handwash-status
+;TO DO placeholder
   if current-motivation = food-motive [
   set washed-hands? true]
 end
 
+
+
 to update-resources-based-on-current-activity [c-a]
-  stop
-;   let loc location-of c-a
-;   let motive motive-of c-a
+   let loc location-of c-a
+   let motive motive-of c-a
+   let provviste amount-of-rations-I-buy-when-going-to-stores-or-markets ;this amount is the same for food and water too
+
+     if (motive = food-motive)
+ [
+     if ([gathering-type] of loc = [gathering-type] of my-store or [gathering-type] of loc = [gathering-type] of my-market) 
+ [
+        ask my-home
+      [set available-food-rations available-food-rations + provviste]
+     ]
+ ]
+
+
+     if (motive = water-motive)
+ [
+     if ([gathering-type] of loc = "water point") 
+ [
+        ask my-home
+      [set available-water-rations available-water-rations + provviste]
+           ]
+ ]
+
 
 ;   if (motive = work-motive and [gathering-type] of loc = [gathering-type] of my-work)
 ;   [
@@ -74,10 +97,6 @@ to update-resources-based-on-current-activity [c-a]
 ;  ;       set my-current-income 0
 ; ]
 
-;     if (motive = food-motive)
-; [
-;     if ([gathering-type] of loc = [gathering-type] of my-store or [gathering-type] of loc = [gathering-type] of my-market)
-;     [
 ; ;;also handles gain of working in farms
 ; ;;this could be adapted to decreasing food rations to be bought, but for now it will do      
 ;       let expense amount-of-rations-I-buy-when-going-to-stores-or-markets * price-of-rations
@@ -86,8 +105,7 @@ to update-resources-based-on-current-activity [c-a]
 
 ;       ;if(not member? my-home male-only-homes)
 ;         depleat-household-capital expense
-;     ]
-; ]
+
 
 ; ;; costs of funeral rites
 ; ;we assume that cohabitants of the deceased displaced will pay for his funeral
@@ -173,7 +191,9 @@ to-report motive-of [an-activity-descriptor]
   report item 1 an-activity-descriptor
 end
 
-
+;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;ACTIVITY REPORTERS
+;;;;;;;;;;;;;;;;;;;;;;;;;
 
 to-report is-caring-for-sick?
   if current-motivation = "care for the sick"[report true]
@@ -281,15 +301,6 @@ to-report #workers-working-at-leisure-point
 end
 
 
-;; The motive recorded when a person tags along with whoever is looking after them.
-;;
-;; @return the string "follow person in charge"
-;; @see perform-people-activities
-to-report follow-person-in-charge-motive
-  report "follow person in charge"
-end
-
-
 
 
 ;; True when the descriptor means "rest at my own home".
@@ -338,13 +349,6 @@ to-report is-at-home?
   report  current-activity = my-home
 end
 
-;; True when this person is at a school under compulsion.
-;;
-;; @context person
-;; @return true if at a school with the "mandatory" motive
-to-report is-forced-to-be-in-school?
-  report [gathering-type] of current-activity = "school" and current-motivation = "mandatory"
-end
 
 ;; True when this person's current motive is learning.
 ;;
@@ -371,6 +375,10 @@ to-report is-at-church?
   report current-activity = my-church
 end
 
+to-report is-attending-church?
+  report current-activity = my-church and current-motivation = spiritual-motive
+end
+
 to-report is-at-leisure-point?
   report current-activity = my-leisure-point and current-motivation = leisure-motive
 end
@@ -378,18 +386,6 @@ end
 to-report is-visiting?
   report current-motivation = social-motive
 end
-
-;; True when this person's current motive is being tested.
-;;
-;; @context person
-;; @return true if `current-motivation` is "get-tested"
-to-report is-getting-tested?
-  report current-motivation = "get-tested"
-end
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;please modify from here for ebola
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
 to-report is-getting-food?
@@ -406,10 +402,9 @@ end
 ;; @return a number of rations
 ;; @unit person-days of food
 to-report amount-of-rations-I-buy-when-going-to-stores-or-markets
-
-
-  if(not member? my-home houses-hosting-males)
+  if count [gatherers] of my-home > 0
   [report days-of-rations-bought * count [gatherers] of my-home]
+
   report days-of-rations-bought
 end
 

@@ -76,6 +76,7 @@ people-own [
   health-satisfaction-level   ;;< satisfaction of the health need, in [0, 1]
   financial-survival-satisfaction-level ;;< satisfaction of the financial-survival need, in [0, 1]
   food-satisfaction-level     ;;< satisfaction of the food need, in [0, 1]
+  water-satisfaction-level
 
   ;BELONGING:
   group-belonging-satisfaction-level ;;< satisfaction of the group-belonging need, in [0, 1]

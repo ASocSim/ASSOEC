@@ -79,6 +79,7 @@ to update-needs-for-playing [current-activity-descriptor]
   set sleep-satisfaction-level clamp 0 1 (sleep-satisfaction-level + SDE-sleep current-activity-descriptor)
   set health-satisfaction-level clamp 0 1 (health-satisfaction-level + SDE-health current-activity-descriptor)
   set food-satisfaction-level clamp 0 1 (food-satisfaction-level + SDE-food current-activity-descriptor)
+  set water-satisfaction-level clamp 0 1 (water-satisfaction-level + SDE-water current-activity-descriptor)
   set financial-survival-satisfaction-level clamp 0 1 (financial-survival-satisfaction-level + SDE-financial-survival current-activity-descriptor)
   
   set group-belonging-satisfaction-level clamp 0 1 (group-belonging-satisfaction-level + SDE-group-belonging current-activity-descriptor) 
@@ -109,6 +110,9 @@ to decay-satisfaction-level-ebo
   set food-satisfaction-level food-satisfaction-level * food-decay
   if food-satisfaction-level < 0 [set food-satisfaction-level 0]
   
+    set water-satisfaction-level water-satisfaction-level * water-decay
+  if water-satisfaction-level < 0 [set water-satisfaction-level 0]
+
   set health-satisfaction-level health-satisfaction-level * health-decay
   if health-satisfaction-level < 0 [set health-satisfaction-level 0]
   
@@ -178,8 +182,20 @@ to-report SUE-food [ad]
   report 0
 end
 
+;;CHECK HERE TO DO
 
+to-report SUE-water [ad]
+  let motive motive-of ad
+  
+  if motive = water-motive [
 
+    let available-water-days [available-water-rations] of my-home
+    ;if the household has sufficient water for 2 days, the action has no expected undiscouted satisfaction
+    if available-water-days >= 2 [report 0 ]
+    report max (list 0.5 (1 - (2 - available-water-days) / 2))
+  ]
+  report 0
+end
 
 ;; Expected sleep satisfaction from an activity, before discounting.
 ;;
@@ -216,32 +232,20 @@ end
 ;;financial survival
 
 to-report SUE-financial-survival [ad]
-  
     let gp location-of ad
     let motive motive-of ad
-    let household-size count [gatherers] of my-home
-    if household-size = 0 [
-  error "Cannot calculate food costs for a household with zero residents"
-    ]
-  let eating-costs (price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets) / household-size
 
 
     ;get money from work, except work in the household
     if (motive = work-motive) [
       if (not member? gp homes)[
-       report min list (my-expected-income / eating-costs) 1
+       report 0.3
      ]
     ]  
   
 
   ;; to get food we spend money, which hurts financial survival a little
     if motive = food-motive [
-      ; let money-left-over [amount-of-household-capital] of my-home - eating-costs
-       ; If we spend all our money, financial-survival will drop to 0
-      ; ifelse money-left-over <= 0 [
-      ;   report (- financial-survival-satisfaction-level)
-      ;uncomment here if you want lifelike famine issues (buying food bankrupts people)
-       ;report (- min (list (money-left-over / eating-costs) 1))
        report -0.3 ]
 
     if motive = leisure-motive [
@@ -257,12 +261,12 @@ to-report SUE-financial-survival [ad]
 end
 
 
-;health
+;health (read healthcare)
 to-report SUE-health [ad]
   let motive motive-of ad
   let gp location-of ad
   ;agent expects to get food from markets and stores 
-  if motive = food-motive [ report 0.5 ]
+  if motive = food-motive [ report 0.2 ]
 
   ;if agent getting treatment at home, decrease health
   if motive = treatment-motive and gp = my-home [
@@ -273,17 +277,21 @@ to-report SUE-health [ad]
 
  if motive = treatment-motive and gp = my-traditional-healer [
         ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
-    report -0.2
+    report 0.1
   ]
  if motive = treatment-motive and gp = my-hospital [
         ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
 
-    report 0.5
+    report 0.2
  ]
  if motive = treatment-motive and gp = my-church [
         ;;;;;;;;;;;EPISTEMIC MODEL INFLUENCES HERE
 
-    report -0.2
+    report 0.1
+  ]
+
+  if motive = water-motive and gp = my-water-point [
+    report 0.2
   ]
 
   report 0
@@ -379,7 +387,7 @@ to-report SUE-autonomy [ad]
     if is-working-day-for-me? and (slice-of-the-day = "morning" or slice-of-the-day = "afternoon") [
       ifelse motive = work-motive [
       ;currently, not working decreases autonomy
-      if ( gp = my-work ) [report 0.9]][report -0.3]]
+      if ( gp = my-work ) [report 0.7]][report -0.3]]
       
   ;for the funeral rites, a SDB damages autonomy, while a traditional rite increases it (expectedly)
   if (motive = SDB-motive) [report -0.5] 
@@ -442,7 +450,7 @@ to-report SUE-family-belonging [ad]
   ;work and religion positively effects group belonging
   if (motive = spiritual-motive and gp = my-church) [report 0.8]
   if (motive = funeral-motive and member? gp cemeteries)  [report 0.8]
-  if (motive = SDB-motive and member? gp cemeteries)  [report -0.8]
+  if (motive = SDB-motive and member? gp cemeteries)  [report 0.4]
   
   if is-female? [
    if motive = treatment-motive and gp = my-home [report -0.2]
@@ -451,10 +459,11 @@ to-report SUE-family-belonging [ad]
     
     if motive = care-motive [
       if member? gp homes [ report 0.8]
-      if member? gp hospitals [ print "care at hospital" report 0.3] ;THIS CAN NOT HAPPEN AS WE DO NOT GIVE THEM THIS OPTION
+      if member? gp hospitals [ print "care at hospital" report 0.3] ;TO DO: THIS CAN NOT HAPPEN AS WE DO NOT GIVE THEM THIS OPTION
   ]]
   ;visits have a big effect on family belonging, especially if someone is sick(already modeled via caring)
   if motive = visit-motive or motive = hospital-visit-motive [report 0.9]
+
     report 0
 end
 
@@ -483,7 +492,7 @@ to-report SUE-physical-safety [ad]
 
   ; Traditional funerals are considered less safe
   if motive = funeral-motive and member? gp cemeteries [
-   ifelse ( attending_sdb? = true ) [report -0.2][report -0.6]
+   ifelse ( attending_sdb? = true ) [report -0.2][report -0.4]
   ]
   ;placeholder for schools (girls are in danger when going to school)
       if is-female? and motive = learning-motive [report -0.2]
@@ -532,6 +541,12 @@ end
 to-report SDE-food [ad]
   let expected-increase SUE-food ad
   let discounted-increase expected-increase * (1 - food-satisfaction-level)
+  report discounted-increase
+end
+
+to-report SDE-water [ad]
+  let expected-increase SUE-water ad
+  let discounted-increase expected-increase * (1 - water-satisfaction-level)
   report discounted-increase
 end
 
@@ -691,6 +706,12 @@ to-report  SDA-food [ad]
   report discounted-increase
 end
 
+to-report  SDA-water [ad]
+  let expected-increase SUA-water ad
+  let discounted-increase expected-increase * (1 - water-satisfaction-level)
+  report discounted-increase
+end
+
 
 ;; Actual group-belonging satisfaction gained, discounted by urgency.
 ;;
@@ -730,6 +751,11 @@ end
 to-report SUA-food [ad] 
   ;perfect expectations for now
   report SUE-food ad
+end
+
+to-report SUA-water [ad] 
+  ;perfect expectations for now
+  report SUE-water ad
 end
 
 
@@ -785,6 +811,7 @@ to-report global-prevalence-of [ad]
   set total-satisfaction sum (list
     ;Survival needs
     (SDE-food ad ) 
+    (SDE-water ad )
     (SDE-financial-survival ad )
     (SDE-sleep ad ) 
     (SDE-health ad) 
@@ -823,6 +850,7 @@ to debug-global-prevalence-of [ad]
     debug-print (sentence [gathering-type] of (location-of ad) " " motive-of ad " ") 
       ;Survival needs
     debug-print (word "  Food:" (SDE-food ad ))
+   debug-print (word "  Water:" (SDE-water ad ))
     debug-print (word "  Financial-survival:" (SDE-financial-survival ad ))
     debug-print (word "  Sleep:" (SDE-sleep ad ))
     debug-print (word "  Health:" (SDE-health ad))

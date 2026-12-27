@@ -41,6 +41,7 @@ breed [gathering-points gathering-point]
 gathering-points-own [
   gathering-type              ;;< which kind of place this is, as a string; see gathering_points/gathering_types.nls
   available-food-rations      ;;< rations of food held here, in person-days; mostly relevant for homes
+  available-water-rations
 
   amount-of-household-capital           ;;< money the place holds, in currency units
   

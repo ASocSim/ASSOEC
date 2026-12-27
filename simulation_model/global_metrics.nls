@@ -220,6 +220,8 @@ to increment-contagion-metrics-from [context infected infector]
      if gt = "leisure" [set #people-infected-in-leisure #people-infected-in-leisure + 1 stop]
     if gt = "traditional healer" [set #people-infected-in-traditional-healer #people-infected-in-traditional-healer + 1 stop]
     if gt = "civil society" [set #people-infected-in-civil-society #people-infected-in-civil-society + 1 stop]
+    if gt = "water point" [stop] ;there is no indication that waterpoints are a place of contagion
+
   ]
 
   error (sentence "unimplemented for" context)
@@ -244,6 +246,8 @@ to increment-contagion-metrics-fomite [context infected ]
      if gt = "leisure" [set #people-infected-in-leisure-fomite #people-infected-in-leisure-fomite + 1 stop]
     if gt = "traditional healer" [set #people-infected-in-traditional-healer-fomite #people-infected-in-traditional-healer-fomite + 1 stop]
     if gt = "civil society" [set #people-infected-in-civil-society-fomite #people-infected-in-civil-society-fomite + 1 stop]
+    if gt = "water point" [stop] ;there is no indication that waterpoints are a place of contagion
+
   ]
 
   error (sentence "unimplemented for" context)
@@ -266,6 +270,8 @@ if gt = "cemetery" [set #contacts-in-cemeteries #contacts-in-cemeteries + #conta
 if gt = "leisure" [set #contacts-in-leisure #contacts-in-leisure + #contacts-now stop]
 if gt = "traditional healer" [set #contacts-in-traditional-healers #contacts-in-traditional-healers + #contacts-now stop]
 if gt = "civil society" [set #contacts-in-civil-societies #contacts-in-civil-societies + #contacts-now stop]
+if gt = "water point" [stop] ;there is no indication that waterpoints are a place of contagion
+
   ]
   
    error (sentence "unimplemented for" context)
