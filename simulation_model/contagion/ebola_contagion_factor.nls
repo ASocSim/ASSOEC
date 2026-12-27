@@ -27,7 +27,7 @@ end
 to-report handwash-scale-factor [susceptible]
   ;handwashing procedure lowers the chance of contagion
   if ([washed-hands?] of susceptible = true)[
-    report handwash-reduction
+    report handwash-contagion-reduction
   ]
   report 1
 

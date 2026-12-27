@@ -31,7 +31,6 @@ __includes ["motives.nls"]
 ;; @side-effects acquires or releases a hospital bed, and updates beliefs
 ;; @see update-belief-based-on-current-activity
 to execute-activity-effect
-
 ;hospital bed acquisitions
   let hospital-treatment?
     (is-at-hospital? and current-motivation = treatment-motive)
@@ -56,8 +55,10 @@ to execute-activity-effect
 end
 
 to update-handwash-status
-;TO DO placeholder
-  if current-motivation = food-motive [
+;underlying assumption: if people have access to water, they will wash their hands
+
+  if [available-water-rations] of my-home > 0 [
+;or if handwash-available?
   set washed-hands? true]
 end
 
