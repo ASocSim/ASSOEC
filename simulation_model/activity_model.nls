@@ -42,6 +42,7 @@ to execute-activity-effect
     try-acquire-a-bed-in-hospital
   ]
 
+  ;water fetching
   if current-motivation = water-motive and [gathering-type] of current-activity = "water point" [
     if [water-point-capacity-today] of current-activity <= 0 [
     ;increase counter of people needing water

@@ -420,7 +420,7 @@ to setup-person [current-home l-sex displacement-status]
     set my-expected-income workers-wages          ;;< income this person expects from working, used by `SUE-financial-survival`
     set current-activity current-home
     set my-home current-home
-    if(sex = "female")
+    if (sex = "female")
     [
       set my-work current-home
     ]

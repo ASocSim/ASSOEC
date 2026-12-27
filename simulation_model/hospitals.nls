@@ -39,15 +39,13 @@ end
 
 to try-acquire-a-bed-in-hospital
   ifelse any-free-bed-in-hospital?
-  [
-    acquire-a-bed-in-hospital
-  ]
+  [acquire-a-bed-in-hospital]
   [set #denied-requests-for-hospital-beds #denied-requests-for-hospital-beds + 1]
 end
 
 
 to-report #beds-available-for-admission
-  report floor (#beds-in-hospital - #taken-hospital-beds) ; removing this hospital-effectiveness for now
+  report floor (#beds-in-hospital - #taken-hospital-beds)
 end
 
 to-report #healthy-hospital-personel

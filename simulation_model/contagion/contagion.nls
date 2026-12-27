@@ -59,7 +59,7 @@ to spread-by-inanimate-object [cg context]
       if fomite-risk? = false
     [set fomite-risk? true] ;this can only be reversed with a sanitization action
     ]
-    ]
+  ]
   let susceptible-people cg with [is-susceptible?]
   ;;process fomite transmission
   ask context [
@@ -82,12 +82,12 @@ to apply-risk-of-contamination [infector context]
   ]
 end
 
-to apply-risk-of-contamination-fomite [infected context]  
+to apply-risk-of-contamination-fomite [infected context]
   if infected = nobody [error "assertion error"]
   let contagion-risks risks-of-contamination-fomite infected context
   
   ; show (sentence ticks contagion-risks lambda-when-contagion)
-  if  random-float 1 < contagion-risks and infection-status = susceptible-infection-status
+  if  random-float 0.01 < contagion-risks and infection-status = susceptible-infection-status
   [
     increment-contagion-metrics-fomite context self
     contaminate-fomite infected context
@@ -110,7 +110,7 @@ end
 
 ;;contaminate
 to contaminate [infector context]
-  if log? and log-contamination? [let infector-str "nobody"if infector != nobody [set infector-str [who] of infector] log-file-print (word "infection(" ticks "," who "," infector-str "," context ")")]
+ ; if log? and log-contamination? [let infector-str "nobody"if infector != nobody [set infector-str [who] of infector] log-file-print (word "infection(" ticks "," who "," infector-str "," context ")")]
   
   if infector != nobody [
     if any? first-infected-people with [self = infector] 
@@ -125,7 +125,11 @@ end
 
 
 to contaminate-fomite [infected context]
-  if log? and log-contamination? [let infected-str "nobody"if infected != nobody [set infected-str [who] of infected] log-file-print (word "infection(" ticks "," who "," infected-str "," context ")")]
+  let how "FOMITE"
+
+  if log? and log-contamination? [let infected-str "nobody"if infected != nobody 
+  [
+    set infected-str [who] of infected] log-file-print (word "infection(" ticks "," who "," how "," infected-str "," context ")")]
   
   if infected != nobody 
     [set #infected-via-fomite  #infected-via-fomite + 1]
@@ -195,7 +199,7 @@ to-report infection-rate-of [context]
 ;otherwise discount with the sanitization reduction given in interface
   ifelse [fomite-risk? = true] of context
   [report density-factor-of context]
-  [report density-factor-of context * sanitization-reduction]
+  [report density-factor-of context * sanitization-contagion-reduction]
 end
 
 
