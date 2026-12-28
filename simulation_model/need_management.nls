@@ -181,16 +181,18 @@ to-report SUE-food [ad]
   report 0
 end
 
-;;CHECK HERE TO DO
-
+;;the need for water increases with the depleating of water rations at home
 to-report SUE-water [ad]
   let motive motive-of ad
   
   if motive = water-motive [
 
     let available-water-days [available-water-rations] of my-home
+
     ;if the household has sufficient water for 2 days, the action has no expected undiscouted satisfaction
-    if available-water-days >= 2 [report 0 ]
+    if available-water-days >= 2 [report 0]
+
+    ;this normally reports normally 0.5
     report max (list 0.5 (1 - (2 - available-water-days) / 2))
   ]
   report 0
@@ -458,10 +460,11 @@ to-report SUE-family-belonging [ad]
     
     if motive = care-motive [
       if member? gp homes [ report 0.8]
-      if member? gp hospitals [ print "care at hospital" report 0.3] ;TO DO: THIS CAN NOT HAPPEN AS WE DO NOT GIVE THEM THIS OPTION
-  ]]
-  ;visits have a big effect on family belonging, especially if someone is sick(already modeled via caring)
-  if motive = visit-motive or motive = hospital-visit-motive [report 0.9]
+  ]
+  ]
+  ;visits have a big effect on family belonging, especially if someone is sick
+  if motive = visit-motive [report 0.9]
+  if motive = hospital-visit-motive [report 0.6]
 
     report 0
 end
@@ -487,7 +490,7 @@ to-report SUE-physical-safety [ad]
 
   ;if we are going to civil society meeting
   if gp = my-civil-society and motive = social-motive
-  [ report 0.6]
+  [ report 0.2]
 
   ; Traditional funerals are considered less safe
   if motive = funeral-motive and member? gp cemeteries [

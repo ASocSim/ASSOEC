@@ -95,7 +95,6 @@ if ( not is-observing-critical-symptoms?)
   ;from store any day except sundays
    if ( slice-of-the-day = "morning" or slice-of-the-day = "afternoon" and day-of-the-week != "sunday") [
     if my-store != nobody and any? [hired-workers] of my-store
-     ; and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets 
       [ set activities lput (activity-descriptor my-store food-motive) activities
 ]
   ]
@@ -104,7 +103,6 @@ if ( not is-observing-critical-symptoms?)
   if ( slice-of-the-day = "morning" or slice-of-the-day = "afternoon" and day-of-the-week = "saturday")
     [
       if my-market != nobody and any? [hired-workers] of my-market
-     ;   and [amount-of-household-capital] of my-home >= price-of-rations * amount-of-rations-I-buy-when-going-to-stores-or-markets 
       [
   set activities lput (activity-descriptor my-market food-motive) activities
 ]
@@ -151,13 +149,14 @@ if ( not is-observing-critical-symptoms?)
   if (any? my-sick-relatives) and is-female?
   [
     set activities lput (activity-descriptor [my-home] of one-of my-sick-relatives care-motive) activities
-  
+
+  ;visit to traditional healer on behalf of sick relative
     if my-traditional-healer != nobody and any? [hired-workers] of my-traditional-healer [
       set activities (lput (activity-descriptor my-traditional-healer spiritual-motive) activities)
     ]
 
-
-  ;Hospital visits use a separate motive from caring at a relative's home.
+  ;Hospital visits use a separate motive from caring at a relative's home
+  ;if the sick believes traditional medicine helps, and so do we, we facilitate the visit
 
   let hospitalized-relatives my-relatives with [
     is-currently-allocated-a-bed-in-hospital? and epistemic-state-medicine = 1
@@ -228,25 +227,16 @@ let ret []
  ;enable one treatment motive at hospital and healher and church
  ;note that non of these are mutually exclusive!
  
-   if is-observing-critical-symptoms?
-   [
+   if is-observing-critical-symptoms? [
     
-    ;empty list from other activities except resting at home
+    ;empty list from other activities except being treated at home
 set activities (list (list my-home treatment-motive))
-    ;agent with critical symptoms is forced to seek treatment
-    let money [amount-of-household-capital] of my-home
-  ;;cost expressed in money units, but represents travel distance and general costs to go hospital
-  let household-size count [gatherers] of my-home
-  if household-size = 0 [
-  error "Cannot check hospital affordability for a household with zero residents"
-]
-  if money > hospital-stay-costs / household-size
-  [
+  ; agent with critical symptoms is forced to seek treatment
+  ; TO DO decide if we do econom or not
      if epistemic-state-hospital <= 0 [
      if my-hospital != nobody and any? [hired-workers] of my-hospital [
      set activities lput (list my-hospital treatment-motive) activities]
      ]
-  ]
 
   if epistemic-state-medicine > 0 [
   if my-traditional-healer != nobody and any? [hired-workers] of my-traditional-healer [

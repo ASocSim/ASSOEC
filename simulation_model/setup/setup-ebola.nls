@@ -282,11 +282,8 @@ to create-all-households
     ;we use the same variable to set the initial water capacity (1)
     set available-water-rations
       count gatherers * (random days-of-rations-bought + days-of-rations-bought)
-      ;capped at 5
-    set amount-of-household-capital max (list -5 (min (list 5 (count gatherers * workers-wages * 2))))
+ 
   ]
-
-
 end
 
 ;; Create one household of type `t` and the people in it.
@@ -417,20 +414,18 @@ to setup-person [current-home l-sex displacement-status]
     
     ;;money handling
     set my-current-income 0
-    set my-expected-income workers-wages          ;;< income this person expects from working, used by `SUE-financial-survival`
     set current-activity current-home
     set my-home current-home
     if (sex = "female")
     [
       set my-work current-home
     ]
-    create-gathering-link-to current-home [set features (list "rest" "visits" "work" "care for the sick" "get treatment" "family belonging" "group belonging")]
+   ; create-gathering-link-to current-home [set features (list "rest" "visits" "work" "care for the sick" "get treatment" "family belonging" "group belonging")]
     set is-currently-allocated-a-bed-in-hospital? false
     set color default-color
     set size 0.5
     set infection-state susceptible-infection-status
 
-  ;TO DO remove or use 
     set what-my-network-did-week-day []
     set what-my-network-did-weekend []
     set  events-to-process (list)
@@ -484,16 +479,14 @@ end
 ;;
 ;; @context observer
 ;; @side-effects creates gathering links from every person
-;; @note The two branches differ only for markets and stores; the remaining five
-;; place types carry identical feature lists for both sexes.
 to setup-relation-to-gathering-points
 
   ask people
   [
-  ;;both genders go to hospitals for the same reasons
+  ;;all genders go to hospitals for the same reasons
   create-gathering-link-to one-of hospitals
   [
-    set features (list "get treatment" "care for the sick" "work")
+    set features (list "get treatment" "care for the sick" "work" "visit hospitalised relative")
   ]
 
     create-gathering-link-to one-of water-points
@@ -509,7 +502,7 @@ to setup-relation-to-gathering-points
   [
     create-gathering-link-to one-of leisure-points
     [
-      set features (list "social status" "autonomy" "work")
+      set features (list "socialize" "leisure" "work")
     ]
   ]
 
@@ -517,7 +510,7 @@ to setup-relation-to-gathering-points
   [
     create-gathering-link-to one-of traditional-healers
     [
-      set features (list "TO DO we havent modeled this yet")
+      set features (list "spirituality" "get treatment" "work")
     ]
   ]
 
@@ -525,89 +518,79 @@ to setup-relation-to-gathering-points
   [
     create-gathering-link-to one-of civil-societies
     [
-      set features (list "TO DO we havent modeled this yet")
+      set features (list "socialize" "work")
     ]
   ]
-
+  if any? cemeteries[
+    create-gathering-link-to one-of cemeteries
+    [ 
+      set features (list "funeral" "my burial" "work")
+    ]
+  ]
+if any? churches [
+      create-gathering-link-to one-of churches
+    [ 
+      set features (list "spirituality" "get treatment" "work")
+    ]
+  ]
+;Note that these features are collected and can be used to check for deviations in activity assumptions
   ;;men go to markets, stores, churches, schools, mines, agriculture and cemeteries for different reasons than women
   if is-male?
   [
     create-gathering-link-to one-of markets
     [
-        set features (list "get food" "work" "social status")
+        set features (list "get food")
     ]
 
     create-gathering-link-to one-of stores
     [ 
-      set features (list "get food" "work" "social status" "providing" )
-    ]
-
-    create-gathering-link-to one-of churches
-    [ 
-      set features (list "group belonging" "family belonging" "work" "social status" "physical safety")
+      set features (list "get food" "work")
     ]
 
     create-gathering-link-to one-of schools
     [ 
-      set features (list "group belonging" "work" "social status" "autonomy")
+      set features (list "learning" "work")
     ]
 
     create-gathering-link-to one-of workplace-mines
     [ 
-      set features (list "autonomy" "work" "social status" "group belonging")
+      set features (list "work")
     ]
 
     create-gathering-link-to one-of workplace-agriculture
     [ 
-      set features (list "autonomy" "work" "social status" "group belonging")
+      set features (list "work")
     ]
-
-    create-gathering-link-to one-of cemeteries
-    [ 
-      set features (list "group belonging" "family belonging" "work" "social status" "autonomy")
-    ]
-
   ]
 
   if is-female? 
   [
     create-gathering-link-to one-of markets
     [
-      set features (list "leisure" "social status" "providing" "get food" "work" "family belonging")
+      set features (list "get food" "work")
     ]
 
     create-gathering-link-to one-of stores
     [
-      set features (list "leisure" "social status" "providing" "get food" "work" "family belonging")
-    ]
-
-    create-gathering-link-to one-of churches
-    [ 
-      set features (list "group belonging" "family belonging" "work" "social status" "physical safety")
+      set features (list "get food")
     ]
 
     create-gathering-link-to one-of schools
     [ 
-      set features (list "group belonging" "work" "social status" "autonomy")
+      set features (list "learning")
     ]
 
     create-gathering-link-to one-of workplace-mines
     [ 
-      set features (list "autonomy" "work" "social status" "group belonging")
+      set features (list "work")
     ]
 
     create-gathering-link-to one-of workplace-agriculture
     [ 
-      set features (list "autonomy" "work" "social status" "group belonging")
-    ]
-
-    create-gathering-link-to one-of cemeteries
-    [ 
-      set features (list "group belonging" "family belonging" "work" "social status" "autonomy")
+      set features (list "work")
     ]
   ]
 ]
-
 end
 
 ;; Fill each workplace's vacancies, then record who ended up working where.

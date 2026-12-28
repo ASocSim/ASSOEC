@@ -99,9 +99,8 @@ end
 ;;
 ;; @context gathering-point
 ;; @return a count of people
-;; @note The name is missing an `n` - "personel" - in both this and `#sick-personel`.
 to-report #healthy-personel
-  report count hired-workers with [not is-observing-critical-symptoms?]
+  report count hired-workers with [not is-observing-symptoms?]
 end
 
 ;; How many of this place's staff show symptoms.
@@ -109,7 +108,7 @@ end
 ;; @context gathering-point
 ;; @return a count of people
 to-report #sick-personel
-  report count hired-workers with [is-observing-critical-symptoms?]
+  report count hired-workers with [is-observing-symptoms?]
 end
 
 

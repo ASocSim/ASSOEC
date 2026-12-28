@@ -56,7 +56,7 @@ to execute-activity-effect
   [set am-I-mourning? false]
   
   update-handwash-status
-;TO DO consider for removal
+;keep track of what network did in week and weekend (data gathering only)
   update-belief-based-on-current-activity
 
 end
@@ -91,11 +91,12 @@ to update-resources-based-on-current-activity [c-a]
      if ([gathering-type] of loc = "water point") 
  [
         ask my-home
+        ;increase water rations
       [set available-water-rations available-water-rations + provviste]
            ]
   ask loc [
     if [gathering-type] of loc = "water point" [ ;is-water-point?
-  if water-point-capacity-today > 1
+  if water-point-capacity-today > 0.1
   [set water-point-capacity-today water-point-capacity-today - 1]
  ]
 ]
