@@ -72,14 +72,11 @@ to set-infection-status [infection]
   [set-immune]  
   
   if not is-infected? and is-infected-infection-status? infection
-  [
-    set #infected #infected + 1
-  ]
+  [set #infected #infected + 1]
   
   if is-severe-infection-state? infection-state and is-hospitalised-infection-state? infection
-  [
-    set #hospitalised #hospitalised + 1
-  ]
+  [set #hospitalised #hospitalised + 1]
+
   set #non-hospitalised #infected - #hospitalised
 
   ;symptom onset: the contagiousness profile counts from here

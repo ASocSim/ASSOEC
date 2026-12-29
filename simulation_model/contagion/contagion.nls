@@ -3,11 +3,11 @@ __includes [ "contagion/ebola_contagion_factor.nls"]
 to spread-contagion
   spread-other ;this only concerns the spread of other diseases (not ebola) and is therefore simplified
 
-  ;transmission via contact with sick or deceased's environment;
-  spread-via-fomite-transmission
-
   ;person to person spread (models direct contact)
   spread-person-to-person
+
+  ;transmission via contact with sick or deceased's environment;
+  spread-via-fomite-transmission
   
 end
 
@@ -44,7 +44,7 @@ to spread-within-a-set-of-people [ts context]
   process-contacts-within-group-event ts context
   
   let susceptible-people ts with [is-susceptible?]
-  let contagious-people-in-the-set  ts with [is-contagious?] 
+  let contagious-people-in-the-set  ts with [is-contagious?]
   ask contagious-people-in-the-set [
     ask susceptible-people [
       apply-risk-of-contamination myself context]
@@ -54,7 +54,7 @@ end
 
 to spread-by-inanimate-object [cg context]
 ;are there current gatherers who might have contaminated the space?
-  if any? cg with [is-observing-critical-symptoms? or is-deceased?] [
+  if any? cg with [is-contagious?] [
     ask context[
       if fomite-risk? = false
     [set fomite-risk? true] ;this can only be reversed with a sanitization action
@@ -142,18 +142,19 @@ end
 
 to-report ebo-relative-infection-rate-of-infection-status [is]
 ; no chance of contagion while healthy, buried, or deceased to safe burial, no symptoms = no contagion
-  if is = just-exposed-infection-status or
+  if is = susceptible-infection-status or
+  is = just-exposed-infection-status or
   is = exposed-to-stage-one-infection-status or
+
   is = dead-to-safe-burial-infection-status or
   is = unsafe-burial-to-removed-infection-status or
   is = safe-burial-to-removed-infection-status or
-  is = susceptible-infection-status or
+  
   is = removed-infection-status
   [report 0]
   
   if is = immune-infection-status
-  ;; ADD STATE HERE IF THERE ARE ISOLATION PRACTICES THAT WORK for non-hospitalised
-  [report 0.5]
+  [report 0.75]
   
   if is = stage-one-infection-status
   or is = stage-one-to-stage-two-infection-status
@@ -162,24 +163,28 @@ to-report ebo-relative-infection-rate-of-infection-status [is]
   or is = stage-two-to-non-hospitalised-infection-status  
   or is = in-hospital-infection-status
   or is = hospitalised-to-immune-infection-status
-
-  [report 1]
-  
-  ;split for deceased
-  if is = dead-to-unsafe-burial-infection-status
+  ; deceased
+  or is = dead-to-unsafe-burial-infection-status
   or is = hospitalised-to-dead-infectious-infection-status 
   or is = non-hospitalised-to-dead-infectious-infection-status
-  [report 0.734]
+  [report 1]
+  
   
   error (sentence "not implemented" infection-status is)
 end
 
 
 to-report is-contagious?
+if infection-status = immune-infection-status [report true]
+
   report not (infection-status = susceptible-infection-status) 
-  and not (infection-status = "just-contaminated") 
-  and not (infection-status = "removed") 
-  and not (infection-status = "safe-burial")
+  and not (infection-status = just-exposed-infection-status)
+  and not (infection-status = exposed-to-stage-one-infection-status) ;no contagion while incubating
+  and not (infection-status = dead-to-safe-burial-infection-status)
+  and not (infection-status = safe-burial-to-removed-infection-status)
+  and not (infection-status = unsafe-burial-to-removed-infection-status)
+  and not (infection-status = removed-infection-status) 
+
 end
 
 to-report r0
