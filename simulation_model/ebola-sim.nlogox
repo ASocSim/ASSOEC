@@ -257,27 +257,27 @@ As simplifications: each person relates to a fix set of spaces over time (same s
     <plot x="11" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="553" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="506" xAxis="time" display="Average need satisfaction">
       <setup></setup>
       <update></update>
-      <pen interval="1.0" mode="0" display="group-belonging" color="-14070903" legend="true">
+      <pen interval="1.0" mode="0" display="group-belonging" color="-10899396" legend="true">
         <setup></setup>
         <update>plot mean [group-belonging-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14454117" legend="true">
+      <pen interval="1.0" mode="0" display="family-belonging" color="-13791810" legend="true">
         <setup></setup>
         <update>plot mean [family-belonging-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="autonomy" color="-11221820" legend="true">
+      <pen interval="1.0" mode="0" display="autonomy" color="-13840069" legend="true">
         <setup></setup>
         <update>plot mean [autonomy-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="providing" color="-3844592" legend="true">
+      <pen interval="1.0" mode="0" display="providing" color="-16514302" legend="true">
         <setup></setup>
         <update>plot mean [providing-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="health" color="-16710653" legend="true">
+      <pen interval="1.0" mode="0" display="health" color="-2064490" legend="true">
         <setup></setup>
         <update>plot mean [health-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="sleep" color="-6917194" legend="true">
+      <pen interval="1.0" mode="0" display="sleep" color="-8630108" legend="true">
         <setup></setup>
         <update>plot mean [sleep-satisfaction-level] of people</update>
       </pen>
@@ -285,47 +285,51 @@ As simplifications: each person relates to a fix set of spaces over time (same s
         <setup></setup>
         <update>plot mean [financial-survival-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-status" color="-3889007" legend="true">
+      <pen interval="1.0" mode="0" display="social-status" color="-14835848" legend="true">
         <setup></setup>
         <update>plot mean [social-status-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="food" color="-1664597" legend="true">
+      <pen interval="1.0" mode="0" display="food" color="-5825686" legend="true">
         <setup></setup>
         <update>plot mean [food-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="physical-safety" color="-10899396" legend="true">
+      <pen interval="1.0" mode="0" display="physical-safety" color="-2674135" legend="true">
         <setup></setup>
         <update>plot mean [physical-safety-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-safety" color="-5825686" legend="true">
+      <pen interval="1.0" mode="0" display="social-safety" color="-955883" legend="true">
         <setup></setup>
         <update>plot mean [social-safety-satisfaction-level] of people</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="water" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot mean [water-satisfaction-level] of people</update>
       </pen>
     </plot>
     <plot x="528" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="959" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="462" xAxis="time" display="Average need satisfaction MALES">
       <setup></setup>
       <update></update>
-      <pen interval="1.0" mode="0" display="group-belonging" color="-14070903" legend="true">
+      <pen interval="1.0" mode="0" display="group-belonging" color="-10899396" legend="true">
         <setup></setup>
         <update>plot mean [group-belonging-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14454117" legend="true">
+      <pen interval="1.0" mode="0" display="family-belonging" color="-13791810" legend="true">
         <setup></setup>
         <update>plot mean [family-belonging-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="autonomy" color="-2139308" legend="true">
+      <pen interval="1.0" mode="0" display="autonomy" color="-13840069" legend="true">
         <setup></setup>
         <update>plot mean [autonomy-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="providing" color="-3844592" legend="true">
+      <pen interval="1.0" mode="0" display="providing" color="-16383231" legend="true">
         <setup></setup>
         <update>plot mean [providing-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="health" color="-16710398" legend="true">
+      <pen interval="1.0" mode="0" display="health" color="-2064490" legend="true">
         <setup></setup>
         <update>plot mean [health-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="sleep" color="-6917194" legend="true">
+      <pen interval="1.0" mode="0" display="sleep" color="-8630108" legend="true">
         <setup></setup>
         <update>plot mean [sleep-satisfaction-level] of people with [is-male?]</update>
       </pen>
@@ -333,47 +337,51 @@ As simplifications: each person relates to a fix set of spaces over time (same s
         <setup></setup>
         <update>plot mean [financial-survival-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-status" color="-3889007" legend="true">
+      <pen interval="1.0" mode="0" display="social-status" color="-14835848" legend="true">
         <setup></setup>
         <update>plot mean [social-status-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="food" color="-1664597" legend="true">
+      <pen interval="1.0" mode="0" display="food" color="-5825686" legend="true">
         <setup></setup>
         <update>plot mean [food-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="physical-safety" color="-10899396" legend="true">
+      <pen interval="1.0" mode="0" display="physical-safety" color="-2674135" legend="true">
         <setup></setup>
         <update>plot mean [physical-safety-satisfaction-level] of people with [is-male?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-safety" color="-5825686" legend="true">
+      <pen interval="1.0" mode="0" display="social-safety" color="-955883" legend="true">
         <setup></setup>
         <update>plot mean [social-safety-satisfaction-level] of people with [is-male?]</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="water" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot mean [water-satisfaction-level] of people with [is-male?]</update>
       </pen>
     </plot>
     <plot x="9" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="960" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="506" xAxis="time" display="Average need satisfaction FEMALES">
       <setup></setup>
       <update></update>
-      <pen interval="1.0" mode="0" display="group-belonging" color="-14070903" legend="true">
+      <pen interval="1.0" mode="0" display="group-belonging" color="-10899396" legend="true">
         <setup></setup>
         <update>plot mean [group-belonging-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14454117" legend="true">
+      <pen interval="1.0" mode="0" display="family-belonging" color="-13791810" legend="true">
         <setup></setup>
         <update>plot mean [family-belonging-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="autonomy" color="-11221820" legend="true">
+      <pen interval="1.0" mode="0" display="autonomy" color="-13840069" legend="true">
         <setup></setup>
         <update>plot mean [autonomy-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="providing" color="-3844592" legend="true">
+      <pen interval="1.0" mode="0" display="providing" color="-16382462" legend="true">
         <setup></setup>
         <update>plot mean [providing-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="health" color="-16710398" legend="true">
+      <pen interval="1.0" mode="0" display="health" color="-2064490" legend="true">
         <setup></setup>
         <update>plot mean [health-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="sleep" color="-6917194" legend="true">
+      <pen interval="1.0" mode="0" display="sleep" color="-8630108" legend="true">
         <setup></setup>
         <update>plot mean [sleep-satisfaction-level] of people with [is-female?]</update>
       </pen>
@@ -381,47 +389,51 @@ As simplifications: each person relates to a fix set of spaces over time (same s
         <setup></setup>
         <update>plot mean [financial-survival-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-status" color="-3889007" legend="true">
+      <pen interval="1.0" mode="0" display="social-status" color="-14835848" legend="true">
         <setup></setup>
         <update>plot mean [social-status-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="food" color="-1664597" legend="true">
+      <pen interval="1.0" mode="0" display="food" color="-5825686" legend="true">
         <setup></setup>
         <update>plot mean [food-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="physical-safety" color="-10899396" legend="true">
+      <pen interval="1.0" mode="0" display="physical-safety" color="-2674135" legend="true">
         <setup></setup>
         <update>plot mean [physical-safety-satisfaction-level] of people with [is-female?]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-safety" color="-5825686" legend="true">
+      <pen interval="1.0" mode="0" display="social-safety" color="-955883" legend="true">
         <setup></setup>
         <update>plot mean [social-safety-satisfaction-level] of people with [is-female?]</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="water" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot mean [water-satisfaction-level] of people with [is-female?]</update>
       </pen>
     </plot>
     <plot x="528" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="need satisfaction" y="553" xMin="0.0" height="390" legend="true" xMax="10.0" yMin="0.0" width="464" xAxis="time" display="standard deviation need satisfaction">
       <setup></setup>
       <update></update>
-      <pen interval="1.0" mode="0" display="group-belonging" color="-14070903" legend="true">
+      <pen interval="1.0" mode="0" display="group-belonging" color="-10899396" legend="true">
         <setup></setup>
         <update>plot standard-deviation [group-belonging-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14454117" legend="true">
+      <pen interval="1.0" mode="0" display="family-belonging" color="-13791810" legend="true">
         <setup></setup>
         <update>plot standard-deviation [family-belonging-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="autonomy" color="-11221820" legend="true">
+      <pen interval="1.0" mode="0" display="autonomy" color="-13840069" legend="true">
         <setup></setup>
         <update>plot standard-deviation [autonomy-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="providing" color="-3844592" legend="true">
+      <pen interval="1.0" mode="0" display="providing" color="-16383231" legend="true">
         <setup></setup>
         <update>plot standard-deviation [providing-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="health" color="-16710398" legend="true">
+      <pen interval="1.0" mode="0" display="health" color="-2064490" legend="true">
         <setup></setup>
         <update>plot standard-deviation [health-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="sleep" color="-6917194" legend="true">
+      <pen interval="1.0" mode="0" display="sleep" color="-8630108" legend="true">
         <setup></setup>
         <update>plot standard-deviation [sleep-satisfaction-level] of people</update>
       </pen>
@@ -429,21 +441,25 @@ As simplifications: each person relates to a fix set of spaces over time (same s
         <setup></setup>
         <update>plot standard-deviation [financial-survival-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-status" color="-3889007" legend="true">
+      <pen interval="1.0" mode="0" display="social-status" color="-14835848" legend="true">
         <setup></setup>
         <update>plot standard-deviation [social-status-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="food" color="-1664597" legend="true">
+      <pen interval="1.0" mode="0" display="food" color="-5825686" legend="true">
         <setup></setup>
         <update>plot standard-deviation [food-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="physical-safety" color="-10899396" legend="true">
+      <pen interval="1.0" mode="0" display="physical-safety" color="-2674135" legend="true">
         <setup></setup>
         <update>plot standard-deviation [physical-safety-satisfaction-level] of people</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social-safety" color="-5825686" legend="true">
+      <pen interval="1.0" mode="0" display="social-safety" color="-955883" legend="true">
         <setup></setup>
         <update>plot standard-deviation [social-safety-satisfaction-level] of people</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="water" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot standard-deviation [water-satisfaction-level] of people</update>
       </pen>
     </plot>
     <note x="1085" y="19" backgroundDark="0" fontSize="16" width="208" markdown="false" height="38" textColorDark="-1" textColorLight="-13210332" backgroundLight="0">Demographics Model</note>
@@ -466,7 +482,7 @@ load-scenario-from-file</button>
     <button x="921" y="274" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="69" display="export">ask-user-for-export-file
 save-world-state</button>
     <input x="851" multiline="false" y="195" height="70" variable="#random-seed" type="number" width="139">25.0</input>
-    <chooser x="603" y="248" height="69" variable="preset-scenario" current="1" width="241" display="preset-scenario">
+    <chooser x="603" y="248" height="69" variable="preset-scenario" current="0" width="241" display="preset-scenario">
       <choice type="string" value="default-scenario"></choice>
       <choice type="string" value="scenario-1-info-mill"></choice>
       <choice type="string" value="scenario-2-ETC-hospitals"></choice>
@@ -502,34 +518,34 @@ while [current-day <= end-day] [ go ]]]></button>
         <setup></setup>
         <update>plot 0</update>
       </pen>
-      <pen interval="1.0" mode="0" display="family-belonging" color="-14439633" legend="true">
+      <pen interval="1.0" mode="0" display="family-belonging" color="-13791810" legend="true">
         <setup></setup>
         <update>plot ( mean [family-belonging-satisfaction-level]
     of people with [is-female?]) -
 (mean [family-belonging-satisfaction-level] 
   of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="social safety" color="-2674135" legend="true">
+      <pen interval="1.0" mode="0" display="social safety" color="-955883" legend="true">
         <setup></setup>
         <update>plot ( mean [social-safety-satisfaction-level] of people with [is-female?]) - (mean [social-safety-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="physical safety" color="-955883" legend="true">
+      <pen interval="1.0" mode="0" display="physical safety" color="-2674135" legend="true">
         <setup></setup>
         <update>plot ( mean [physical-safety-satisfaction-level] of people with [is-female?]) - (mean [physical-safety-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="providing" color="-6459832" legend="true">
+      <pen interval="1.0" mode="0" display="providing" color="-16514302" legend="true">
         <setup></setup>
         <update>plot ( mean [providing-satisfaction-level] of people with [is-female?]) - (mean [providing-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="health" color="-16382462" legend="true">
+      <pen interval="1.0" mode="0" display="health" color="-2064490" legend="true">
         <setup></setup>
         <update>plot ( mean [health-satisfaction-level] of people with [is-female?]) - (mean [health-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="financial survival" color="-10899396" legend="true">
+      <pen interval="1.0" mode="0" display="financial survival" color="-1184463" legend="true">
         <setup></setup>
         <update>plot ( mean [financial-survival-satisfaction-level] of people with [is-female?]) - (mean [financial-survival-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="group belonging" color="-13840069" legend="true">
+      <pen interval="1.0" mode="0" display="group belonging" color="-10899396" legend="true">
         <setup></setup>
         <update>plot ( mean [group-belonging-satisfaction-level] of people with [is-female?]) - (mean [group-belonging-satisfaction-level] of people with [is-male?])</update>
       </pen>
@@ -537,13 +553,17 @@ while [current-day <= end-day] [ go ]]]></button>
         <setup></setup>
         <update>plot ( mean [social-status-satisfaction-level] of people with [is-female?]) - (mean [social-status-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="food" color="-11221820" legend="true">
+      <pen interval="1.0" mode="0" display="food" color="-5825686" legend="true">
         <setup></setup>
         <update>plot ( mean [food-satisfaction-level] of people with [is-female?]) - (mean [food-satisfaction-level] of people with [is-male?])</update>
       </pen>
-      <pen interval="1.0" mode="0" display="autonomy" color="-13791810" legend="true">
+      <pen interval="1.0" mode="0" display="autonomy" color="-13840069" legend="true">
         <setup></setup>
         <update>plot ( mean [autonomy-satisfaction-level] of people with [is-female?]) - (mean [autonomy-satisfaction-level] of people with [is-male?])</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="water" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot ( mean [water-satisfaction-level] of people with [is-female?]) - (mean [water-satisfaction-level] of people with [is-male?])</update>
       </pen>
     </plot>
     <slider x="2626" step="0.01" y="1497" max="1" width="250" display="social-status-decay" height="50" min="0" direction="Horizontal" default="0.8" variable="social-status-decay"></slider>
@@ -573,9 +593,6 @@ while [current-day <= end-day] [ go ]]]></button>
     <input x="3645" multiline="false" y="165" height="60" variable="#beds-in-hospital" type="number" width="195">11.0</input>
     <monitor x="3645" precision="17" y="95" height="60" fontSize="11" width="195">#sick-hospital-personel</monitor>
     <monitor x="3323" precision="17" y="323" height="60" fontSize="11" width="291">#denied-requests-for-hospital-beds</monitor>
-    <monitor x="3644" precision="17" y="253" height="60" fontSize="11" width="121">#dead-people</monitor>
-    <monitor x="3644" precision="17" y="387" height="60" fontSize="11" width="121">#dead-males</monitor>
-    <monitor x="3644" precision="17" y="320" height="60" fontSize="11" width="121">#dead-females</monitor>
     <plot x="2455" autoPlotX="true" yMax="10.0" autoPlotY="true" y="5" xMin="0.0" height="228" legend="true" xMax="10.0" yMin="0.0" width="390" display="cumulative infections/infected per sex">
       <setup></setup>
       <update></update>
@@ -621,7 +638,9 @@ while [current-day <= end-day] [ go ]]]></button>
       <update></update>
       <pen interval="1.0" mode="0" display="hospital" color="-13403783" legend="true">
         <setup></setup>
-        <update>plot count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</update>
+        <update>plot count people with [is-observing-initial-symptoms? 
+  and current-motivation = treatment-motive 
+  and [gathering-type] of current-activity = "hospital"]</update>
       </pen>
       <pen interval="1.0" mode="0" display="traditional healer" color="-10022847" legend="true">
         <setup></setup>
@@ -711,7 +730,7 @@ while [current-day <= end-day] [ go ]]]></button>
         <setup></setup>
         <update>plot count people with [is-at-leisure-point? and current-motivation = "leisure"]</update>
       </pen>
-      <pen interval="1.0" mode="1" display="care at home" color="-955883" legend="true">
+      <pen interval="1.0" mode="1" display="care at home" color="-10899396" legend="true">
         <setup></setup>
         <update>plot count people with [is-caring-for-the-sick-at-home?]</update>
       </pen>
@@ -719,13 +738,17 @@ while [current-day <= end-day] [ go ]]]></button>
         <setup></setup>
         <update>plot count people with [current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="Treated at Home" color="-16514813" legend="true">
+      <pen interval="1.0" mode="0" display="Treated at Home" color="-13840069" legend="true">
         <setup></setup>
         <update>plot count people with [current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</update>
       </pen>
-      <pen interval="1.0" mode="0" display="Treated at Church" color="-1184463" legend="true">
+      <pen interval="1.0" mode="0" display="Treated at Church" color="-955883" legend="true">
         <setup></setup>
         <update>plot count people with [current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="fetching water" color="-16710653" legend="true">
+        <setup></setup>
+        <update>plot count people with [current-motivation = water-motive and [gathering-type] of current-activity = "water point"]</update>
       </pen>
     </plot>
     <note x="1898" y="1073" backgroundDark="0" fontSize="16" width="232" markdown="false" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Activities</note>
@@ -782,7 +805,9 @@ while [current-day <= end-day] [ go ]]]></button>
       <update></update>
       <pen interval="1.0" mode="0" display="hospital" color="-13403783" legend="true">
         <setup></setup>
-        <update>plot count people with [infection-status = "infected-stage-1.5" and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</update>
+        <update>plot count people with [infection-status = "infected-stage-1.5" 
+  and current-motivation = treatment-motive 
+  and [gathering-type] of current-activity = "hospital"]</update>
       </pen>
       <pen interval="1.0" mode="0" display="traditional healer" color="-10022847" legend="true">
         <setup></setup>
@@ -802,7 +827,7 @@ while [current-day <= end-day] [ go ]]]></button>
     <slider x="3415" step="1" y="705" max="10" width="250" display="n-radios" height="50" min="1" direction="Horizontal" default="5.0" variable="n-radios"></slider>
     <switch x="3415" y="826" height="40" on="true" variable="government-message-radios?" width="198" display="government-message-radios?"></switch>
     <slider x="3415" step="1" y="765" max="100" width="250" display="n-radio-listeners" height="50" min="0" direction="Horizontal" default="50.0" variable="n-radio-listeners"></slider>
-    <switch x="3656" y="585" height="40" on="true" variable="information-mill?" width="129" display="information-mill?"></switch>
+    <switch x="3656" y="585" height="40" on="false" variable="information-mill?" width="129" display="information-mill?"></switch>
     <note x="2624" y="920" backgroundDark="0" fontSize="16" width="250" markdown="false" height="58" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">Need decay multiplier (per tick)</note>
     <input x="1288" multiline="false" y="1592" height="60" variable="#water-point-gp" type="number" width="122">1.0</input>
     <monitor x="1719" precision="17" y="1594" height="60" fontSize="11" width="126" display="#@water-point">count people with [[gathering-type] of current-activity = "water point"]</monitor>
@@ -821,8 +846,6 @@ SDB epistemic state goes from
 -1 when agent does not accept SDB to +1
 
 Careful, the choosers on the left set all initial states for all agents</note>
-    <monitor x="3323" precision="17" y="467" height="60" fontSize="11" width="291">#people-who-could-not-get-water</monitor>
-    <slider x="309" step="1" y="484" max="100" width="250" display="water-point-capacity" height="50" min="0" direction="Horizontal" default="10.0" variable="water-point-capacity"></slider>
     <note x="3486" y="1287" backgroundDark="0" fontSize="16" width="216" markdown="false" height="58" textColorDark="-1" textColorLight="-955883" backgroundLight="0">Economic Model (DEPRECATED)</note>
     <slider x="3479" step="1" y="1446" max="10" width="219" display="cost-of-funeral" height="50" min="0" direction="Horizontal" default="9.0" variable="cost-of-funeral"></slider>
     <plot x="3719" autoPlotX="true" yMax="10.0" autoPlotY="true" y="1265" xMin="0.0" height="278" legend="true" xMax="10.0" yMin="0.0" width="397" display="Households budget">
@@ -843,6 +866,12 @@ Careful, the choosers on the left set all initial states for all agents</note>
       </pen>
     </plot>
     <slider x="3479" step="1" y="1377" max="5" width="216" display="days-of-rations-bought" height="50" min="0" direction="Horizontal" default="2.0" variable="days-of-rations-bought"></slider>
+    <slider x="119" step="1" y="488" max="100" width="250" display="sanitisations-per-day" height="50" min="0" direction="Horizontal" default="97.0" variable="sanitisations-per-day"></slider>
+    <slider x="389" step="1" y="487" max="100" width="250" display="water-point-capacity" height="50" min="0" direction="Horizontal" default="10.0" variable="water-point-capacity"></slider>
+    <monitor x="3323" precision="17" y="255" height="60" fontSize="11" width="291">#people-who-could-not-get-water</monitor>
+    <monitor x="3636" precision="17" y="256" height="60" fontSize="11" width="121">#dead-people</monitor>
+    <monitor x="3636" precision="17" y="323" height="60" fontSize="11" width="121">#dead-females</monitor>
+    <monitor x="3636" precision="17" y="390" height="60" fontSize="11" width="121">#dead-males</monitor>
   </widgets>
   <info>## WHAT IS IT?
 

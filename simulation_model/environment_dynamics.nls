@@ -9,7 +9,10 @@
 ;both socially and epidemiologically
     let contagious-gps gathering-points with [fomite-risk? = true]
     if count contagious-gps > 1[
-    ask n-of 1 contagious-gps [
-        set fomite-risk? false
-    ]]
+        ifelse count contagious-gps > sanitisations-per-day [
+          ask n-of sanitisations-per-day contagious-gps 
+          [set fomite-risk? false]
+        ][ask n-of 1 contagious-gps 
+          [set fomite-risk? false]]
+    ]
  end

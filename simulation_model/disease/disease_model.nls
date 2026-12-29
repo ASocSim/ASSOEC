@@ -155,7 +155,7 @@ end
 
 to-report is-observing-initial-symptoms?
   ifelse infection-status = "infected-stage-1"
-  or infection-status = "infected-stage-1.5" 
+  or infection-status = "infected-stage-1.5"
   [report true]
   [report false]
 
