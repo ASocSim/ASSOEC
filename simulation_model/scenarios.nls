@@ -25,33 +25,21 @@ to load-scenario-specifics
     stop
   ]
   if preset-scenario = "scenario-2-ETC-hospitals" [
-    ;load-scenario-2-ETC-hospitals
+    load-scenario-2-ETC-hospitals
     stop
   ]
   if preset-scenario = "scenario-3-sanitisation" [
-    ;load-scenario-3-sanitisation
+    load-scenario-3-sanitisation
     stop
   ]
   if preset-scenario = "scenario-4-water" [
-    ;load-scenario-4-water
+    load-scenario-4-water
     stop
   ]
   error "ERROR: scenario-specific calibration of model parameters failed"
 end
 
 
-to load-scenario-1-info-mill
-  set information-mill? true
-  set randomise-initial-epistemic-states? true
-  set n-radios 5
-  set n-radio-listeners 50
-  set government-message-priests? true
-  set government-message-radios? true
-
-end
-
-
- 
 to load-baseline-parameter-settings
   ;set general simulation settings to their default states
   set static-seed? true
@@ -63,6 +51,58 @@ to load-baseline-parameter-settings
   
 end
 
+
+to load-scenario-1-info-mill
+  set information-mill? true
+  set randomise-initial-epistemic-states? true
+  set n-radios 5
+  set n-radio-listeners 50
+
+;Here we alternate between
+  ;set government-message-priests? true
+  ;set government-message-radios? true
+;and both true, plotting when and where people sougth care
+  ; count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]
+  ; count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]
+;alongside the burial rites they chose for their deceased
+  ; count people with [infection-status = "unsafe-burial"]
+  ; count people with [infection-status = "safe-burial"]
+end
+
+
+to load-scenario-2-ETC-hospitals
+  print "unimplemented"
+
+;Here we alternate between
+  ;set ETC-as-hospitals
+  ;set TBD
+
+end
+
+to load-scenario-3-sanitisation
+  print "unimplemented"
+  set sanitisations-per-day random 100
+;Here we vary how many sanitisation actions we can perform every day
+;r0
+;#dead-people
+;#dead-females
+;#dead-males
+end
+
+to load-scenario-4-water
+  print "unimplemented"
+;Here we vary the amount of water access points in the simulation
+;water-point-capacity
+;#water-point-gp
+
+;reporting
+;#people-who-could-not-get-water
+;r0
+;#dead-people
+;#dead-females
+;#dead-males
+
+end
 
 
 to load-population-profile-based-on-current-preset-profile

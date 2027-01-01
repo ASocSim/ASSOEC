@@ -92,7 +92,6 @@ if state = dead-to-safe-burial-infection-status
 
   ;to immunity
   if state = hospitalised-to-immune-infection-status [
-    print state
     report stochastic-fsm-transition (list (list immune-infection-status tau-rec))]
 
 
@@ -121,7 +120,7 @@ to-report p-mortality-in-hospital
 end
 
 to-report p-mortality-outside-hospital ;tethered to user input of CFR
-  report CFR
+  report CFR + (CFR * 0.4)
 end
 
 to-report my-networks-belief-on-SDB

@@ -1742,4 +1742,975 @@ Careful, the choosers on the left set all initial states for all agents</note>
     </shape>
   </linkShapes>
   <previewCommands>setup repeat 75 [ go ]</previewCommands>
+  <experiments>
+    <experiment name="InfoMill - government msg priests only" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="360">
+      <setup>setup-ebola</setup>
+      <go>go</go>
+      <metrics>
+        <metric>r0</metric>
+        <metric>;critical</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>;s1</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>;burials</metric>
+        <metric>count people with [infection-status = "unsafe-burial"]</metric>
+        <metric>count people with [infection-status = "safe-burial"]</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="information-mill?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-priests?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-radios?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="randomise-initial-epistemic-states?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-markets">
+          <value value="0.4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-schools">
+          <value value="0.23"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sleep-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-traditional-healer">
+          <value value="0.09"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-contamination?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="financial-survival-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="hospital-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-leisure">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-hospitals">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#other-disease-patients-at-start">
+          <value value="7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="health-decay">
+          <value value="0.7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#traditional-healer-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="providing-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-preferred-activity-decision?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="physical-safety-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#agriculture-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="preset-scenario">
+          <value value="&quot;scenario-1-info-mill&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#households">
+          <value value="100"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#civil-society-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="static-seed?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="with-infected?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#cemeteries-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitization-contagion-reduction">
+          <value value="0.45"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-mines">
+          <value value="0.27"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="SDB-epistemic-state">
+          <value value="-1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitisations-per-day">
+          <value value="97"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cost-of-funeral">
+          <value value="9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="household-profiles">
+          <value value="&quot;custom&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-safety-decay">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="family-belonging-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-agriculture">
+          <value value="0.13"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="group-belonging-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-store">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-trust-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="clear-log-on-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#markets-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ebola-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#schools-gp">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="CFR">
+          <value value="0.49"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#stores-gp">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#leisure-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="days-of-rations-bought">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="inspect-to-file?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-social-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radio-listeners">
+          <value value="50"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-churches">
+          <value value="0.26"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#mines-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-water-point">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-civil-society">
+          <value value="0.12"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-status-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radios">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-point-capacity">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="animate?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#water-point-gp">
+          <value value="1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ratio-family-homes-to-displaced-homes">
+          <value value="0.6"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#hospital-gp">
+          <value value="4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="medicine-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#beds-in-hospital">
+          <value value="11"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#random-seed">
+          <value value="25"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="food-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-cemeteries">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="autonomy-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="handwash-contagion-reduction">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#churches-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-homes">
+          <value value="0.98"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+    <experiment name="InfoMill - government msg radios only" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="360">
+      <setup>setup-ebola</setup>
+      <go>go</go>
+      <metrics>
+        <metric>r0</metric>
+        <metric>;critical</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>;s1</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>;burials</metric>
+        <metric>count people with [infection-status = "unsafe-burial"]</metric>
+        <metric>count people with [infection-status = "safe-burial"]</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="information-mill?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-priests?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-radios?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="randomise-initial-epistemic-states?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-markets">
+          <value value="0.4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-schools">
+          <value value="0.23"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sleep-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-traditional-healer">
+          <value value="0.09"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-contamination?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="financial-survival-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="hospital-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-leisure">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-hospitals">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#other-disease-patients-at-start">
+          <value value="7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="health-decay">
+          <value value="0.7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#traditional-healer-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="providing-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-preferred-activity-decision?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="physical-safety-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#agriculture-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="preset-scenario">
+          <value value="&quot;scenario-1-info-mill&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#households">
+          <value value="100"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#civil-society-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="static-seed?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="with-infected?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#cemeteries-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitization-contagion-reduction">
+          <value value="0.45"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-mines">
+          <value value="0.27"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="SDB-epistemic-state">
+          <value value="-1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitisations-per-day">
+          <value value="97"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cost-of-funeral">
+          <value value="9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="household-profiles">
+          <value value="&quot;custom&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-safety-decay">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="family-belonging-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-agriculture">
+          <value value="0.13"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="group-belonging-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-store">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-trust-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="clear-log-on-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#markets-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ebola-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#schools-gp">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="CFR">
+          <value value="0.49"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#stores-gp">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#leisure-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="days-of-rations-bought">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="inspect-to-file?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-social-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radio-listeners">
+          <value value="50"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-churches">
+          <value value="0.26"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#mines-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-water-point">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-civil-society">
+          <value value="0.12"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-status-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radios">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-point-capacity">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="animate?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#water-point-gp">
+          <value value="1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ratio-family-homes-to-displaced-homes">
+          <value value="0.6"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#hospital-gp">
+          <value value="4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="medicine-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#beds-in-hospital">
+          <value value="11"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#random-seed">
+          <value value="25"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="food-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-cemeteries">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="autonomy-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="handwash-contagion-reduction">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#churches-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-homes">
+          <value value="0.98"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+    <experiment name="InfoMill - government msg radios AND priests" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="360">
+      <setup>setup-ebola</setup>
+      <go>go</go>
+      <metrics>
+        <metric>r0</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-initial-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "traditional healer"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "church"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "home"]</metric>
+        <metric>count people with [is-observing-critical-symptoms? and current-motivation = treatment-motive and [gathering-type] of current-activity = "hospital"]</metric>
+        <metric>;burials</metric>
+        <metric>count people with [infection-status = "unsafe-burial"]</metric>
+        <metric>count people with [infection-status = "safe-burial"]</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="information-mill?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-priests?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-radios?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="randomise-initial-epistemic-states?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-markets">
+          <value value="0.4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-schools">
+          <value value="0.23"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sleep-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-traditional-healer">
+          <value value="0.09"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-contamination?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="financial-survival-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="hospital-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-leisure">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-hospitals">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#other-disease-patients-at-start">
+          <value value="7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="health-decay">
+          <value value="0.7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#traditional-healer-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="providing-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-preferred-activity-decision?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="physical-safety-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#agriculture-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="preset-scenario">
+          <value value="&quot;scenario-1-info-mill&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#households">
+          <value value="100"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#civil-society-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="static-seed?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="with-infected?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#cemeteries-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitization-contagion-reduction">
+          <value value="0.45"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-mines">
+          <value value="0.27"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="SDB-epistemic-state">
+          <value value="-1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitisations-per-day">
+          <value value="97"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cost-of-funeral">
+          <value value="9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="household-profiles">
+          <value value="&quot;custom&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-safety-decay">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="family-belonging-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-agriculture">
+          <value value="0.13"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="group-belonging-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-store">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-trust-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="clear-log-on-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#markets-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ebola-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#schools-gp">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="CFR">
+          <value value="0.49"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#stores-gp">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#leisure-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="days-of-rations-bought">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="inspect-to-file?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-social-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radio-listeners">
+          <value value="50"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-churches">
+          <value value="0.26"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#mines-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-water-point">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-civil-society">
+          <value value="0.12"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-status-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radios">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-point-capacity">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="animate?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#water-point-gp">
+          <value value="1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ratio-family-homes-to-displaced-homes">
+          <value value="0.6"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#hospital-gp">
+          <value value="4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="medicine-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#beds-in-hospital">
+          <value value="11"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#random-seed">
+          <value value="25"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="food-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-cemeteries">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="autonomy-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="handwash-contagion-reduction">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#churches-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-homes">
+          <value value="0.98"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+    <experiment name="San - 0" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="360">
+      <setup>setup-ebola</setup>
+      <go>go</go>
+      <metrics>
+        <metric>r0</metric>
+        <metric>#dead-people</metric>
+        <metric>#dead-females</metric>
+        <metric>#dead-males</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="sanitisations-per-day">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-markets">
+          <value value="0.4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-schools">
+          <value value="0.23"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sleep-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-traditional-healer">
+          <value value="0.09"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-contamination?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="financial-survival-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="hospital-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-leisure">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-hospitals">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#other-disease-patients-at-start">
+          <value value="7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-priests?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="health-decay">
+          <value value="0.7"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#traditional-healer-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="providing-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-preferred-activity-decision?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="physical-safety-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#agriculture-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="preset-scenario">
+          <value value="&quot;scenario-3-sanitisation&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#households">
+          <value value="100"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#civil-society-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="randomise-initial-epistemic-states?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="government-message-radios?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="static-seed?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="information-mill?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="with-infected?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#cemeteries-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="sanitization-contagion-reduction">
+          <value value="0.45"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-mines">
+          <value value="0.27"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="SDB-epistemic-state">
+          <value value="-1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="cost-of-funeral">
+          <value value="9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="household-profiles">
+          <value value="&quot;custom&quot;"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-safety-decay">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="family-belonging-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-agriculture">
+          <value value="0.13"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="group-belonging-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="log?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-store">
+          <value value="0.24"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-trust-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="clear-log-on-setup?">
+          <value value="true"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#markets-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ebola-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#schools-gp">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="CFR">
+          <value value="0.49"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#stores-gp">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#leisure-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="days-of-rations-bought">
+          <value value="2"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="inspect-to-file?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="show-social-links?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radio-listeners">
+          <value value="50"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-churches">
+          <value value="0.26"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#mines-gp">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-water-point">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-civil-society">
+          <value value="0.12"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="social-status-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="n-radios">
+          <value value="5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-point-capacity">
+          <value value="10"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="animate?">
+          <value value="false"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#water-point-gp">
+          <value value="1"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="ratio-family-homes-to-displaced-homes">
+          <value value="0.6"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#hospital-gp">
+          <value value="4"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="medicine-epistemic-state">
+          <value value="0"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#beds-in-hospital">
+          <value value="11"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#random-seed">
+          <value value="25"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="food-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-cemeteries">
+          <value value="0.99"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="autonomy-decay">
+          <value value="0.9"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="water-decay">
+          <value value="0.8"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="handwash-contagion-reduction">
+          <value value="0.5"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="#churches-gp">
+          <value value="3"></value>
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="density-factor-homes">
+          <value value="0.98"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+    <experiment name="San - 0 (copy)" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="true" timeLimit="360">
+      <setup>setup-ebola</setup>
+      <go>go</go>
+      <metrics>
+        <metric>r0</metric>
+        <metric>#dead-people</metric>
+        <metric>#dead-females</metric>
+        <metric>#dead-males</metric>
+        <metric>#people-who-could-not-get-water</metric>
+      </metrics>
+      <subExperiments>
+        <subExperiment>
+          <enumeratedValueSet variable="water-point-capacity">
+            <value value="10"></value>
+          </enumeratedValueSet>
+          <enumeratedValueSet variable="#water-point-gp">
+            <value value="1"></value>
+          </enumeratedValueSet>
+        </subExperiment>
+        <subExperiment>
+          <enumeratedValueSet variable="water-point-capacity">
+            <value value="10"></value>
+          </enumeratedValueSet>
+          <enumeratedValueSet variable="#water-point-gp">
+            <value value="10"></value>
+          </enumeratedValueSet>
+        </subExperiment>
+      </subExperiments>
+    </experiment>
+  </experiments>
 </model>

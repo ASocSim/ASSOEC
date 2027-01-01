@@ -205,8 +205,6 @@ to update-within-agent-disease-status
   ;evaluate-messages-care
    ; set infection-state other-disease
   ]
-
-
 end
 
 
